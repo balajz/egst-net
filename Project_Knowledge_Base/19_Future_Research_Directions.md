@@ -28,6 +28,9 @@
 
 ## 4. Application
 
+- **Echolalia and speech observations.** Investigate whether a reviewer can identify possible
+  immediate echoes from speaker-labelled conversations. Keep the observations descriptive and
+  the screening score EEG-based. See the [literature review and data requirements](22_Echolalia_Literature_Review.md).
 - **Other developmental populations.** Externalising and internalising constructs as primary targets.
 - **Active-task screening.** CCD and other task-locked paradigms.
 - **Scale.** Larger cohorts to tighten the confidence intervals that limit the current evaluation.

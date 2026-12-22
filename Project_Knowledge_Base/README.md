@@ -130,6 +130,7 @@ Project_Knowledge_Base/
 ├── 19_Future_Research_Directions.md
 ├── 20_Conclusion.md
 ├── 21_IEEE_Paper_Preparation_Notes.md
+├── 22_Echolalia_Literature_Review.md
 └── diagrams/
     ├── system_architecture.mmd
     ├── system_workflow.mmd
@@ -148,6 +149,7 @@ Project_Knowledge_Base/
 | How to prove it works | 15, 16 |
 | What it cannot do | 18, 19 |
 | How to write the paper | 21 |
+| How transcript-based echolalia observations could complement EEG screening | [22 — Echolalia literature review](22_Echolalia_Literature_Review.md) |
 
 ## 10. Current Project Maturity
 
