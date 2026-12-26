@@ -79,15 +79,17 @@ Raw recording
 ## 5. Data Movement and Storage
 
 1. **Recording.** Go registers the selected recording and resolves its local file location for the
-   Python worker. Python loads it into a canonical in-memory EEG matrix.
+   Python worker via JSON-RPC over stdio. Python reads the file directly into a canonical in-memory
+   EEG matrix.
 2. **Processing.** Python extracts per-window quality, spectral, and connectivity features. Offline
    experiments may cache derived features in an NPZ archive keyed to the generating configuration.
 3. **Analysis report.** Python returns the verdict, score when available, reason codes, the window
-   timeline, connectivity integrity, scalp graph, and model provenance over gRPC.
+   timeline, connectivity integrity, scalp graph, and model provenance in the structured JSON-RPC result.
+   Progress notifications carry the job ID.
 4. **Storage.** Go writes the detailed report to local JSON and records its location in SQLite. The
    first schema has `recordings` for the input location and format, and `analysis_runs` for the recording
    reference, status, timestamps, model version, and report location. Raw recordings stay in files.
-5. **Presentation.** Flutter reads the report from Go. It also displays version-matched cohort metrics
+5. **Presentation.** Flutter reads the report from Go through Dart FFI. It also displays version-matched cohort metrics
    from the separate evaluation artifact. Go can return these once the corresponding model is available.
 
 ## 6. Output Generation

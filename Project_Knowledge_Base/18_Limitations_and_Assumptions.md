@@ -39,7 +39,7 @@ reports violations.
 
 ## 4. Implementation Constraints
 
-1. **Offline.** The Flutter, Go, and Python components communicate on the same device over loopback.
+1. **Offline.** Flutter calls Go through Dart FFI, and Go communicates with its Python worker through local stdio pipes.
 2. **Dependency-light.** Geometry and connectivity are native NumPy, for auditability.
 3. **Reproducibility.** All stochastic steps seeded; configuration hashed.
 

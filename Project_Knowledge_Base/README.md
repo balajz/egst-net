@@ -160,7 +160,7 @@ Project_Knowledge_Base/
 | What EGST-Net must deliver | [Project specification](00-Project-Statement.md) and [project overview](01_Project_Overview.md) |
 | How the project developed | [Research overview](00-Project-Overview.md), [decision log](07-Decisions/Decision-Log.md), and [reading queue](Reading-Queue.md) |
 | The problem and why it matters | 03, 04 |
-| What exactly is being built | [Desktop architecture](07_System_Architecture.md) and [EEG modules](08_Module_Descriptions.md) |
+| What exactly is being built | [Desktop architecture](07_System_Architecture.md), [Gopeed-style layout](07_System_Architecture.md#10-planned-repository-layout), and [EEG modules](08_Module_Descriptions.md) |
 | How it computes | 09, 10, 12 |
 | What data moves where | 11 |
 | What to build it with | [Technology stack and packaging](13_Technology_Stack.md) and [implementation plan](14_Implementation_Plan.md) |
@@ -168,6 +168,7 @@ Project_Knowledge_Base/
 | What it cannot do | 18, 19 |
 | How to write the paper | 21 |
 | How transcript-based echolalia observations could complement EEG screening | [22 — Echolalia literature review](22_Echolalia_Literature_Review.md) |
+| Which projects informed desktop integration | [Architecture references](07_System_Architecture.md#11-architecture-references) |
 | Which reference papers, code repositories, and datasets are relevant | [23 — Reference papers, code, and datasets](23_Reference_Papers_and_Repositories.md) |
 
 ## 10. Current Project Maturity
@@ -175,13 +176,13 @@ Project_Knowledge_Base/
 | Aspect | Status |
 |---|---|
 | Research framing and problem definition | **Finalised** |
-| System architecture | **Selected** — Flutter desktop, local Go and SQLite, and Python EEG inference over gRPC |
+| System architecture | **Selected** — Flutter desktop, Go shared library via Dart FFI, SQLite, and a persistent Python worker via JSON-RPC over stdio |
 | Mathematical formulation | **Finalised** for connectivity, geometry, and calibration; **proposed** for the evidence-gate policy |
 | Core geometry implementation (`Löwdin`, SPD guard, tangent space, alignment arms) | **Implemented and validated** on synthetic and real cohort data |
 | Ingestion and preprocessing | **Partially implemented** — CSV loader and MNE reader paths exist; verify the external formats end to end |
 | Spatio-temporal network (GATv2, Transformer, BiGRU) | **Designed; not yet trained** |
 | Calibration and abstention layer | **Designed; not yet fitted** |
-| Three-panel workbench and distribution | **Planned** — Flutter UI, Go API, SQLite, gRPC integration, and Apple Silicon macOS package |
+| Three-panel workbench and distribution | **Planned** — Flutter UI, Go FFI bindings, SQLite, JSON-RPC worker integration, and Apple Silicon macOS package |
 | Full ablation ladder | **Planned** |
 | External-cohort validation | **Planned** |
 

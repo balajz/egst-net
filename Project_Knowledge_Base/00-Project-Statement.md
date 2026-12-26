@@ -110,8 +110,8 @@ trade-off is real and whether dual-path recovers it is the project's central emp
 Panel 2 is the differentiator and the graded artefact. Panel 1 is table stakes. Panel 3 ships only if it
 carries a stability metric.
 
-Flutter renders the desktop workbench. A local Go server manages jobs and SQLite storage and calls the
-Python EEG engine through gRPC. The packaged app starts both helpers when the user opens it.
+Flutter renders the desktop workbench and loads the Go core through Dart FFI. Go manages jobs and
+SQLite storage and supervises a persistent Python EEG worker using JSON-RPC 2.0 over stdio.
 [Technology stack](13_Technology_Stack.md)
 
 ## 6. Hypotheses (stated before measurement, each with a kill condition)

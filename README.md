@@ -17,20 +17,37 @@ An offline desktop research app for paediatric EEG. The user selects an EEG reco
 | Component | Technology and responsibility |
 | --- | --- |
 | Desktop interface | Flutter and Dart for file selection, job progress, report history, and the three panels |
-| Local application server | Go for the HTTP/JSON API, job lifecycle, file handling, and the Python worker |
+| Native application core | Go shared library called from Flutter through Dart FFI. Go manages jobs, files, and the Python worker. |
 | Storage | SQLite through Go's `database/sql` and `modernc.org/sqlite`, with recordings and detailed reports stored as local files |
-| Go–Python communication | gRPC over loopback with a shared Protocol Buffers contract |
+| Go–Python communication | JSON-RPC 2.0 over stdin/stdout with a persistent Python subprocess |
 | EEG and analytics | Python 3.12, NumPy, SciPy, MNE-Python, SpecParam, and scikit-learn |
 | Full research model | PyTorch and PyTorch Geometric for GATv2, with a Transformer and bidirectional GRU for temporal modelling |
-| Distribution | One Flutter desktop package containing the Go executable, Python worker and runtime, and trained model artifacts. The first target is Apple Silicon macOS. |
+| Distribution | One Flutter desktop package containing the Go shared library, Python worker and runtime, and trained model artifacts. The first target is Apple Silicon macOS. |
 
-Flutter starts the bundled Go server on launch. Go supervises the Python worker and calls it over gRPC for analysis. All three components run on the user's computer.
+Flutter loads the bundled Go library. Go supervises the Python worker, which keeps its model loaded
+across jobs. Go passes local recording paths and receives progress and results through pipes. The
+release is designed to run offline with its own Python runtime.
+
+## Planned repository layout
+
+| Directory | Role |
+| --- | --- |
+| `cmd/egst-net/` | Standalone Go entry point for development and diagnostics |
+| `bind/desktop/` | C-compatible exports for the Go shared library |
+| `internal/` | Go job orchestration, SQLite, local file handling, and worker supervision |
+| `ui/flutter/` | Flutter desktop application and Dart FFI bindings |
+| `engine/` | Python EEG worker and inference pipeline |
+| `Project_Knowledge_Base/` | Research notes, desktop architecture, and implementation decisions |
+
+The `cmd/`, `bind/`, and `ui/flutter/` layout follows Gopeed. The Python worker is specific to
+EGST-Net. Existing research scripts and the transcript prototype live in `scripts/` and `workbench/`.
+[Layout details and references](Project_Knowledge_Base/07_System_Architecture.md#10-planned-repository-layout)
 
 ## Data and current status
 
 - **IEEE-121** is the primary benchmark. It contains 19-channel EEG from 121 children recorded during a visual counting task at 128 Hz. The repository scripts expect the CSV copy at `data/adhdata.csv`. Keep it local and record the source version. [IEEE DataPort](https://doi.org/10.21227/rzfh-zn36) · [Kaggle CSV](https://www.kaggle.com/datasets/danizo/eeg-dataset-for-adhd)
 - **Healthy Brain Network** is a separate source for checking EEG formats and evaluating resting-state recordings. A small `.set` subset is sufficient for the initial loading check. Additional clinical metadata requires a data use agreement. [HBN EEG](https://nemar.org/dataset/on005512) · [HBN access FAQ](https://fcon_1000.projects.nitrc.org/indi/cmi_healthy_brain_network/FAQ.html)
-- **Available now.** EEG loading and connectivity utilities, preliminary benchmark results, and [transcript-based Speech Observations research](Project_Knowledge_Base/22_Echolalia_Literature_Review.md). The Flutter app, Go server, gRPC service, and trained final model are planned.
+- **Available now.** EEG loading and connectivity utilities, preliminary benchmark results, and [transcript-based Speech Observations research](Project_Knowledge_Base/22_Echolalia_Literature_Review.md). The Flutter app, Go FFI library, Python worker integration, and trained final model are planned.
 
 Run the existing structural EEG check from the repository root with Python 3.12 and `uv`. It uses synthetic data.
 

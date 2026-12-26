@@ -3,7 +3,7 @@
 ## 1. Strategy
 
 Start with the IEEE-121 input, a reproducible baseline, and a recording-quality report. Use that report
-to test one desktop path from Flutter through Go, SQLite, and the Python gRPC service. This small
+to test one desktop path through Dart FFI, Go, SQLite, and the Python JSON-RPC worker. This small
 integration can proceed alongside the baseline work. Complete the full report panels and release after
 the model and its operating point have been evaluated. [Selected stack](13_Technology_Stack.md)
 
@@ -57,7 +57,8 @@ with overall coverage and how many participants in each group received a score.
 ### First desktop integration
 
 Use a single known recording and the same Python quality code used in research. Flutter selects the
-file, Go creates the SQLite job and calls `AnalyzeRecording`, and Python returns a real quality report.
+file and submits it through Dart FFI. Go creates the SQLite job and sends a JSON-RPC request over
+stdio. Python reads the recording and returns a real quality report.
 Go persists the finished report and Flutter displays the quality timeline. Verify that an invalid file,
 a worker error, and a completed abstention appear as distinct outcomes. This milestone exercises the
 desktop boundary while the final model is being trained.
@@ -81,15 +82,16 @@ the checkpoint, preprocessing configuration, calibration, thresholds, and matchi
 
 **Deliverables.**
 
-- Versioned gRPC result contract, Go API, SQLite history, and local report storage.
+- Gopeed-style directory layout, a Go shared library with Dart FFI bindings, a versioned JSON-RPC
+  worker contract over stdio, SQLite history, and local report storage.
 - Flutter desktop workbench with screening, reliability, and topology panels.
 - Risk–coverage rendering; per-group attrition table; window timeline; reproducibility badge;
   connectivity-integrity line.
 - Split-half stability metric on Panel 3.
-- Apple Silicon macOS package containing the Flutter app, Go helper, Python worker and runtime, and
+- Apple Silicon macOS package containing the Flutter app, Go shared library, Python worker and runtime, and
   model bundle.
 
-**Exit gate.** On a clean target Mac, the app starts its helpers and completes a local IEEE-121
+**Exit gate.** On a clean target Mac, the app loads the Go library, starts the worker, and completes a local IEEE-121
 recording workflow with internet access disabled. Exercise the `.set` path with a small HBN subset,
 including a companion `.fdt` when required. Verify the three panels render the recording report and
 version-matched cohort metrics. Sign and notarize the package before direct distribution.
@@ -116,7 +118,7 @@ power; in both cases the graded claim remains anchored on the primary cohort.
 | Unit — ingestion | Format equivalence | Same recording in two formats yields identical canonical matrix |
 | Integration — pipeline | End-to-end determinism | Same seed and input yield the same analytical values and verdict after excluding run IDs and timestamps |
 | Integration — desktop | Job lifecycle and report retrieval | Go persists the result before reporting completion. Errors, cancellation, and abstention display correctly. |
-| Release — desktop | Clean-system smoke test | The packaged app starts and stops its helpers and processes a supported recording offline. |
+| Release — desktop | Clean-system smoke test | The packaged app loads its Go library, starts and stops the Python worker, and processes a supported recording offline. |
 | Statistical — evaluation | Null calibration | Permutation null centred at 0.5 |
 | Protocol — leakage | Group disjointness assertion | A participant's recordings and windows stay together in each train/test split. |
 

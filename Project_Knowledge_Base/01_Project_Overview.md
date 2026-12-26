@@ -95,9 +95,10 @@ where the technical contributions reside.
 evidentiary basis to a non-specialist reviewer. The workbench is the delivery vehicle; the graded
 claim is the numeric rescue of specificity and predictive value.
 
-Flutter handles file selection, job progress, and report display. A local Go server handles job
-lifecycle and SQLite storage. It calls the Python EEG and model engine over gRPC. The desktop release
-bundles both helpers and the trained model for local use. [Technology stack](13_Technology_Stack.md)
+Flutter handles file selection, job progress, and report display. It loads a Go shared library
+through Dart FFI. Go handles the job lifecycle and SQLite storage and sends analysis requests to a
+persistent Python worker through JSON-RPC 2.0 over stdio. The desktop release bundles the Go
+library, the Python worker and runtime, and the trained model for local use. [Technology stack](13_Technology_Stack.md)
 
 ## 8. Scope Boundaries
 

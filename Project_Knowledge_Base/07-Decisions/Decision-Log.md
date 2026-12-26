@@ -8,6 +8,18 @@ tags:
 
 This note tracks confirmed scope decisions, methodological standards, rejected ideas, and open questions.
 
+## Desktop Architecture
+
+**Accepted for the first desktop release.** Flutter loads the Go core through Dart FFI. Go owns job
+state and SQLite and supervises one persistent Python EEG worker via newline-delimited JSON-RPC 2.0
+over stdio. Go passes paths to local recordings while the worker keeps the model loaded between jobs.
+
+This supersedes the earlier Flutter-to-Go HTTP and Go-to-Python gRPC plan. FFI follows Gopeed's
+desktop binding pattern, and stdio fits the one-controller, one-worker setup without a listening port
+or generated RPC bindings. Both processes still ship together in one desktop app. See the
+[architecture](../07_System_Architecture.md), [planned layout](../07_System_Architecture.md#10-planned-repository-layout),
+and [references](../07_System_Architecture.md#11-architecture-references).
+
 ## Active Methodological Commitments (2026-11-15)
 1. **No Premature Selection:** Competing project directions will remain open and critically evaluated until sufficient technical evidence supports selecting one.
 2. **Reject Trivial "Model X on Dataset Y" Projects:** Simply training an off-the-shelf CNN/Transformer on an EEG dataset for classification does not qualify as a meaningful contribution.

@@ -2,8 +2,8 @@
 
 ## 1. Architecture Overview
 
-Flutter provides the desktop interface. The Go server manages local jobs and storage. The Python
-service runs the analysis from ingestion through the evidence gate. Flutter presents the result,
+Flutter provides the desktop interface. It loads a Go shared library through Dart FFI. Go manages
+local jobs and storage. A persistent Python worker runs analysis from ingestion through the evidence gate. Flutter presents the result,
 including a screening score when the evidence gate accepts the recording.
 
 ## 2. Architectural Layers
@@ -116,25 +116,31 @@ correction statistics).
 
 ```mermaid
 flowchart LR
-    UI[Flutter desktop] <-->|HTTP and JSON on loopback| GO[Go application server]
-    GO <-->|gRPC on loopback| PY[Python EEG service]
+    UI[Flutter desktop] <-->|Dart FFI| GO[Go shared library]
+    GO <-->|JSON-RPC over stdio| PY[Python EEG worker]
     GO <--> DB[(SQLite)]
-    GO <--> FILES[Local recordings and JSON reports]
+    GO --> REPORTS[Local JSON reports]
+    PY --> EEG[Local EEG recordings]
     PY --> MODEL[Versioned model bundle]
 ```
 
 | Boundary | Contract | Responsibility |
 | --- | --- | --- |
-| Flutter ↔ Go | Local HTTP/JSON | Create an analysis, retrieve progress or results, cancel work, and list prior runs |
-| Go ↔ Python | Shared `eeg.proto` with an `AnalyzeRecording` RPC and a readiness check | Go passes the job and an approved local recording reference. Python returns the structured analysis result. |
+| Flutter ↔ Go | C-compatible exports called through Dart FFI | Submit an analysis, retrieve progress and results, request cancellation, and list prior runs. Go returns a job ID promptly so EEG processing stays off the UI thread. |
+| Go ↔ Python | JSON-RPC 2.0 messages over the worker's stdin and stdout | Go sends job IDs and resolved local recording paths. Python reports readiness, progress, and structured results. |
 | Go ↔ SQLite and files | `database/sql` and local storage | Go owns job state, recording references, report metadata, and durable reports. |
 | Inside Python | In-memory arrays and typed records | Run the EEG pipeline with the model and configuration loaded by the worker. |
 
-Flutter launches the Go executable. Go starts the Python worker and waits for readiness. The worker
-loads its model once. When Flutter submits a recording, Go creates a job and returns the job ID so the
-UI can check its state while analysis runs. Go sends the resolved local recording reference to Python,
-persists the result, and exposes it through the local API. The application shuts down its helpers when
-it closes. Both service endpoints bind to loopback.
+Flutter loads the Go library in its process. Go starts the bundled Python executable and waits for
+readiness after the worker loads its model. The worker remains available for subsequent recordings.
+Go writes one UTF-8 JSON-RPC message per line to stdin and reads responses and notifications from
+stdout. Request IDs match responses to calls. Progress notifications carry the Go job ID, and worker
+logs use stderr. Raw EEG samples stay in local files that Python reads directly. These two
+interfaces use FFI and OS pipes, so the desktop workflow requires no listening port.
+
+Go owns cancellation and worker shutdown. The worker needs to cooperate to interrupt an active
+analysis gracefully. If it stalls or exits, Go resolves the affected job state and can start a fresh
+worker for later jobs. On app close, Go stops and reaps the worker.
 
 Track execution status separately from the screening verdict. A completed analysis may contain a score
 or an insufficient-evidence result. Invalid input and worker errors are failed jobs, and cancelled jobs
@@ -193,3 +199,35 @@ graph TD
 3. Calibration statistics are computed only on training folds; test-fold statistics are never used.
 4. The presentation layer is read-only over the result record; it performs no inference.
 5. Every output record carries a reproducibility ledger.
+
+
+## 10. Planned repository layout
+
+```text
+egst-net/
+├── cmd/egst-net/        # Standalone Go development and diagnostics entry point
+├── bind/desktop/        # C-compatible desktop exports built as a Go shared library
+├── internal/            # Go jobs, storage, local files, and Python worker supervision
+├── ui/flutter/          # Flutter desktop app and Dart FFI bindings
+├── engine/              # Python EEG worker, preprocessing, and inference
+├── scripts/             # Existing research and evaluation scripts
+├── results/             # Existing benchmark outputs
+├── workbench/           # Existing transcript research prototype
+└── Project_Knowledge_Base/
+```
+
+The desktop app loads the library built from `bind/desktop/`. A standalone command under
+`cmd/egst-net/` can reuse the Go core for development and diagnostics. The Flutter app and the
+Python engine have their own build and dependency definitions.
+
+## 11. Architecture references
+
+| Reference | What it informs |
+| --- | --- |
+| Gopeed | Organizes Go commands, desktop bindings, and Flutter under separate directories. Its desktop worker loads the Go shared library over Dart FFI. [Repository](https://github.com/GopeedLab/gopeed) · [Desktop bindings and build](https://github.com/GopeedLab/gopeed/tree/main/bind/desktop) · [Dart FFI worker](https://github.com/GopeedLab/gopeed/blob/main/ui/flutter/lib/core/ffi/libgopeed_worker.dart) |
+| Flutter and Go | Document native interop and the Go shared-library build mode. [Dart C interop](https://dart.dev/interop/c-interop) · [Go build modes](https://pkg.go.dev/cmd/go#hdr-Build_modes) |
+| Telegraf Execd | Keeps an external processor alive and uses stdin for inputs, stdout for results, and stderr for logs. [Execd processor](https://docs.influxdata.com/telegraf/v1/processor-plugins/execd/) |
+| JSON-RPC and MCP stdio | JSON-RPC defines requests, responses, errors, and notifications. MCP provides a reference for newline-delimited framing over stdio. EGST-Net uses that framing with its own EEG methods. [JSON-RPC 2.0](https://www.jsonrpc.org/specification) · [MCP stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio) |
+| Weights & Biases | Its Python SDK launches a persistent Go subprocess. It uses framed Protobuf over sockets for its own messages. [Process launcher](https://github.com/wandb/wandb/blob/main/wandb/sdk/lib/service/service_process.py) · [Socket client](https://github.com/wandb/wandb/blob/main/wandb/sdk/lib/service/service_client.py) |
+| LocalAI | Separates Go model orchestration from language-specific inference backends. Its Python Transformers backend uses gRPC. [Go model loader](https://github.com/mudler/LocalAI/blob/master/pkg/model/loader.go) · [Python backend](https://github.com/mudler/LocalAI/blob/master/backend/python/transformers/backend.py) |
+| Python distribution | PyInstaller and Python Build Standalone are candidates for shipping a private runtime with the scientific dependencies. [PyInstaller operating modes](https://pyinstaller.org/en/stable/operating-mode.html) · [Python Build Standalone](https://github.com/astral-sh/python-build-standalone) |
