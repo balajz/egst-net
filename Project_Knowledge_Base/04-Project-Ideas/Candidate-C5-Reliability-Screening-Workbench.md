@@ -61,7 +61,7 @@ with its own error bars.
 | P3 | **Every number carries its prevalence assumption.** PPV is always reported at 5% and 10%. | The base paper's 13.79% PPV is only interpretable with its assumed prevalence | [[Decision-Log]] 8, 13 |
 | P4 | **The audit panel is read-only evidence, never a live per-patient gate** (except AQI/blink, which is live). | 1/f identity leakage is a *validation-time* finding, not a per-recording test | see §5.4 |
 | P5 | **No new training runs.** C5 packages experiments C0 already runs. | Scope guardrail | [[Decision-Log]] 24, 25 |
-| P6 | **Accepts `.csv`, `.set`, `.bdf`, `.edf`, `.fif`.** | Native parser for IEEE-121 `.csv`; MNE for `.set`/`.bdf`/`.edf` with auto-canonicalization | [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]], [[Decision-Log]] 32 |
+| P6 | **Accepts `.csv`, `.set`, `.bdf`, `.edf`, `.fif`.** | Native parser for IEEE-121 `.csv`; MNE for `.set`/`.bdf`/`.edf` with auto-canonicalization | [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]], [[Decision-Log]] 32 |
 | P7 | **Works on a laptop, offline.** No cloud dependency for the demo. | Jury demo reliability | [[Clinical-Deployment-and-Workflow]] §3 |
 
 ---
@@ -86,7 +86,7 @@ with its own error bars.
 - **Connectivity-integrity line**: `n_not_psd / n_windows`, minimum raw eigenvalue, and mean/max SPD
   correction actually applied. This is not decoration — pairwise-symmetrised oAEC fails PSD in up to
   78% of band-limited windows, so the count is a direct measure of how trustworthy the graph is
-  ([[09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]]). Large correction ⇒ the graph panel must
+  ([[Project_Knowledge_Base/09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]]). Large correction ⇒ the graph panel must
   display a low-reliability warning rather than a confident picture.
 
 ### Panel 3 — Topology & Connectivity View (the interpretability hook)
@@ -167,7 +167,7 @@ remembers the dashboard but not the numbers, the project has failed. This is the
 | **Track 2b (Core)** | Plug clinical `K-SADS` `Control / ADHD / ASD / Comorbid` labels into the pre-built `s_ASD` & `s_ADHD` heads | NITRC DUA approved **and** usable ASD `n ≥ ~100` verified |
 | **P3 (aspirational)** | Caregiver summary mode | Out of scope for this project's grading |
 
-**Schedule insurance:** Because Track 2a builds the dual-head architecture immediately on no-DUA HBN `CBCL` dimensions (`Attention` vs. `Internalizing`/`Externalizing`), Track 2b requires only plugging in `K-SADS` labels once the NITRC DUA clears—keeping the entire `ADHD + ASD` workbench deliverable without blocking on third-party turnaround. See [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] R4.
+**Schedule insurance:** Because Track 2a builds the dual-head architecture immediately on no-DUA HBN `CBCL` dimensions (`Attention` vs. `Internalizing`/`Externalizing`), Track 2b requires only plugging in `K-SADS` labels once the NITRC DUA clears—keeping the entire `ADHD + ASD` workbench deliverable without blocking on third-party turnaround. See [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] R4.
 
 ---
 
@@ -178,7 +178,7 @@ remembers the dashboard but not the numbers, the project has failed. This is the
 | PR1 | **The dashboard becomes the project.** Weeks spent on UI, ablation unfinished. | Hard rule: no UI work until P1b (ablation + risk–coverage curve) is complete. |
 | PR2 | **The graph panel is decoration.** Pretty picture, no stability evidence. | Ship the panel only with a stability metric attached (split-half ICC or equivalent). |
 | PR3 | **Abstention looks like a bug to a jury.** They ask "why did it refuse?" | Put the risk–coverage curve on the same screen and a one-line explanation of *why* abstention raises PPV. |
-| PR4 | ~~**The 19-node graph renders wrong.** `T3/T4/T5/T6` do not exist in HBN's montage.~~ | **RESOLVED:** `scripts/data_loader.py` canonicalizes legacy names and EGI 128 nets to modern `STANDARD_1020_19` on load; see [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]]. |
+| PR4 | ~~**The 19-node graph renders wrong.** `T3/T4/T5/T6` do not exist in HBN's montage.~~ | **RESOLVED:** `scripts/data_loader.py` canonicalizes legacy names and EGI 128 nets to modern `STANDARD_1020_19` on load; see [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]]. |
 | PR5 | ~~**`.set` loading fails on HBN.**~~ | **RESOLVED:** Isolated PEP 668 virtual environment standard documented; informative errors for `mne[hdf5]` + `pymatreader`. |
 
 ---
@@ -191,5 +191,5 @@ remembers the dashboard but not the numbers, the project has failed. This is the
   [[Candidate-Decoding-Multiverse-Aperiodic-Audit]] (C1 audit backbone, audit-only use)
 - **Workflow framing:** [[Clinical-Deployment-and-Workflow]] (§5 "what a strong final-year version looks like")
 - **Guardrails:** [[Decision-Log]] 8, 9, 16, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32
-- **Verification:** [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]]
+- **Verification:** [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]]
 - **Datasets:** [[IEEE-DataPort-ADHD-Child-121]], [[Healthy-Brain-Network-HBN]]

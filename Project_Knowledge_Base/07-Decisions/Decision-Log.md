@@ -68,11 +68,11 @@ This note tracks confirmed scope decisions, methodological standards, rejected i
 - Which primary signal modality (scalp EEG alone vs. multimodal EEG + ECG/EMG/eye-tracking/behavioral) offers the best balance of public dataset richness and novel problem formulation?
 - What compute budget (local Apple Silicon M-series vs. cloud GPUs) will be the target baseline for training vs. inference?
 - Is artifact-invariance learnable at 19 channels / 128 Hz, or does the cohort's information ceiling make a usable screening claim impossible? (Artifact ladder as the decisive test.)
-- **Alignment transfer question (RESOLVED 2026-11-16):** Does unsupervised alignment help on ADHD-EEG? **NO — single-path alignment collapses AUROC (0.91 → 0.80) and specificity (0.88 → 0.72)** by deleting static trait differences (Trap 2). The clean negative result is confirmed; dual-path architecture is mandatory. See Commitment 31 and [[09-Verification-Pending/V-03-R3-Alignment-Harness]].
+- **Alignment transfer question (RESOLVED 2026-11-16):** Does unsupervised alignment help on ADHD-EEG? **NO — single-path alignment collapses AUROC (0.91 → 0.80) and specificity (0.88 → 0.72)** by deleting static trait differences (Trap 2). The clean negative result is confirmed; dual-path architecture is mandatory. See Commitment 31 and [[Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness]].
 - Which headline for the project: *measurement reliability* ([[Candidate-Evidence-Aware-ADHD-Screening]]) or *event-locked temporal biomarker discovery* (opportunity 2 in [[ADHD-Event-Locked-Connectivity-and-Leakage]])? Both share the audit backbone.
 - Access/licensing path for an external pediatric ADHD cohort (ADHD-200 / Healthy Brain Network) for cross-dataset calibration.
 - **Resolved in principle (2026-11-15):** HBN is the access path — public, N = 1,122 analysable, pipeline published. Remaining action is the Data Usage Agreement and confirming ADHD-200 is not a better multi-site complement.
-- **Gating question (RESOLVED 2026-11-16):** on the public 121-child cohort, does an **artifact-only classifier** beat chance at predicting the ADHD label? **YES — AUROC = 0.7784** (EMG 30–60 Hz + blink + variance + duration). Artifacts alone match the literature's published frontier (~0.79). Every uncleaned performance number in the literature is confirmed to be artifact-contaminated. See Commitment 31 and [[09-Verification-Pending/V-03-R3-Alignment-Harness]].
+- **Gating question (RESOLVED 2026-11-16):** on the public 121-child cohort, does an **artifact-only classifier** beat chance at predicting the ADHD label? **YES — AUROC = 0.7784** (EMG 30–60 Hz + blink + variance + duration). Artifacts alone match the literature's published frontier (~0.79). Every uncleaned performance number in the literature is confirmed to be artifact-contaminated. See Commitment 31 and [[Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness]].
 - **Sourcing question:** does a **public ADHD vs Tic/comorbid** cohort exist anywhere, or must the differential-diagnosis framing be abandoned for a public-alternative contrast (ADHD vs ASD, ADHD vs healthy-but-symptomatic controls)?
 - **New gating question (2026-11-15):** is the subject-identity leak in PSD pipelines carried by the **aperiodic exponent and offset**? Test by predicting participant ID from `(χ, A)` alone on HBN; if accuracy ≫ chance, the 1/f fingerprint is real and the {aperiodic correction} × {EA} 2×2 becomes the project's core table ([[Decoding-Multiverse-and-Aperiodic-Identity]] §4).
 - **New gating question (2026-11-15):** does ADHD-EEG **AUC** vary across analytical specifications the way TBR's regression coefficient does? Eight universes on a 200-subject HBN subset answer this in a week, and decide whether the decoding-multiverse is a project or a footnote ([[Decoding-Multiverse-and-Aperiodic-Identity]] §8).
@@ -102,7 +102,7 @@ This note tracks confirmed scope decisions, methodological standards, rejected i
 ---
 
 ## R1 Ceiling Framing (Resolved 2026-11-16)
-28. **Retire "leak-free ceiling 0.74–0.79 AUROC". Adopt "current published frontier ~0.79 AUROC".** Risk R1 in [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. The findings:
+28. **Retire "leak-free ceiling 0.74–0.79 AUROC". Adopt "current published frontier ~0.79 AUROC".** Risk R1 in [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. The findings:
     - Brain4FMs used a fixed LR = 1e-5 for all 15 models with no Euclidean Alignment (EA) and no per-model warmup. This is a deliberately conservative, protocol-equalising choice — not an optimal-tuning regime. REVE's 0.79 ± 0.07 CI is wide and likely a conservative estimate of its true capability.
     - The word **"ceiling"** implies a theoretically characterised upper bound. This bound does not exist on this cohort: the best published figure (0.79) was produced under a suboptimal tuning protocol, its split type (LOSO vs. single cross-subject split) is unconfirmed against ours, and its CI spans 0.72–0.86.
     - Calling 0.79 "our ceiling" while simultaneously arguing that foundation models underperform specialists is self-contradictory, because 0.79 belongs to a foundation model.
@@ -117,24 +117,24 @@ This note tracks confirmed scope decisions, methodological standards, rejected i
 ---
 
 ## R2 oAEC Construction & SPD Guard (Resolved 2026-11-16)
-29. **Mandate joint (global) Löwdin orthogonalisation; reject pairwise-symmetrised oAEC for Riemannian processing; enforce runtime SPD guard.** Risk R2 in [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. Verified empirically in `scripts/r2_oaec_spd_test.py` and documented in [[09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]].
+29. **Mandate joint (global) Löwdin orthogonalisation; reject pairwise-symmetrised oAEC for Riemannian processing; enforce runtime SPD guard.** Risk R2 in [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. Verified empirically in `scripts/r2_oaec_spd_test.py` and documented in [[Project_Knowledge_Base/09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]].
     - **The Mathematical Trap:** Pairwise-symmetrised oAEC (the default in MNE-CPP and Brainstorm) averages pairwise scalars rather than forming a Gram matrix of common vectors. Under band-limited signals (alpha band, 19 channels), it fails Positive Semi-Definiteness (PSD) in up to 78% of windows (worst observed eigenvalue: −0.93). Feeding this matrix directly into Riemannian tangent space is mathematically invalid.
     - **The Verified Solution:** Joint Löwdin orthogonalisation ($X_\perp = X(X^\top X)^{-1/2}$) orthogonalises all channels simultaneously before Hilbert envelope extraction and Pearson correlation. The resulting matrix is a genuine Gram correlation matrix of real vectors, yielding 0 PSD failures across 1,200 tested windows.
     - **Runtime Guard & Transparency Rule:**
       1. Every connectivity matrix must pass through `ensure_spd()` (`scripts/spd_guard.py`), which clips eigenvalues at $\epsilon = 10^{-6}$ and records the L1 eigenvalue correction magnitude.
       2. The C5 Reliability Panel must explicitly report `n_not_psd`, raw minimum eigenvalue, and mean/max correction magnitude. Large corrections must trigger a data-quality warning rather than silent repairs.
-    - **Files updated:** [[09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]], [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[Candidate-C5-Reliability-Screening-Workbench]].
+    - **Files updated:** [[Project_Knowledge_Base/09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]], [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[Candidate-C5-Reliability-Screening-Workbench]].
 
 ---
 
 ## R3 Alignment Ablation Protocol & Trap-2 Safeguard (Actionable 2026-11-16)
-30. **Deploy verified 4-arm alignment ablation harness; enforce dual-path restoration rule if $\Delta\text{AUROC} < -0.05$.** Documented in [[09-Verification-Pending/V-03-R3-Alignment-Harness]].
+30. **Deploy verified 4-arm alignment ablation harness; enforce dual-path restoration rule if $\Delta\text{AUROC} < -0.05$.** Documented in [[Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness]].
     - **Harness Audited & Mathematically Corrected:** `scripts/r3_alignment_ablation.py` runs a 4-arm participant-level grouped 5-fold CV (`none`, `euclid`, `riemann`, `riemann_band`) using exact Kaggle/IEEE-121 CSV schema parsing and NumPy-only true Fréchet geometric mean on $\mathcal{S}_{++}^{19}$. Initial bugs (pseudo-Riemannian mean collapsing to arithmetic mean, tangent-vector double-logarithm and clipping) have been eliminated.
     - **Trap-2 Sensitivity Proven:** On synthetic trait signals, Riemannian centering eliminates static cross-channel covariance offsets, dropping AUROC by 19.6 pp (0.7917 → 0.5961). This confirms the harness is sensitive and will detect if real ADHD discriminative information is deleted by alignment.
     - **Binding Decision Rule on Real Cohort (`data/adhd2.csv`):**
       1. If $\Delta\text{AUROC} \ge -0.05$ and specificity rises: Riemannian alignment is justified as an ablation rung.
       2. If $\Delta\text{AUROC} < -0.05$: Trap 2 is triggered. The specification **must restore the dual-path trait/state decomposition** (retaining scale-invariant aperiodic exponent $\chi_i$ as node priors in `GATv2`) or restrict alignment to the `riemann_band` arm. Single-path alignment cannot proceed alone under signal deletion.
-    - **Files updated:** [[09-Verification-Pending/V-03-R3-Alignment-Harness]], [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[00-Project-Overview]].
+    - **Files updated:** [[Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness]], [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[00-Project-Overview]].
 
 ---
 
@@ -150,12 +150,12 @@ This note tracks confirmed scope decisions, methodological standards, rejected i
       1. Dynamic state-flexibility stream: operates on Riemannian-aligned sequences to track temporal transitions.
       2. Gain-invariant static trait stream: feeds unaligned scale-invariant `SpecParam` aperiodic exponent $\chi_i$ and 1/f-relative peak power directly into `GATv2` cortical nodes.
     - **Artifact Gating Question Resolved:** An artifact-only classifier (EMG 30–60 Hz + blink + amplitude variance + duration) on IEEE-121 reaches **AUROC = 0.7784**. This matches the published frontier (~0.79) without any connectivity modeling, proving that uncleaned classifiers heavily exploit artifact structure. The **Selective Abstention Gate (AQI)** is mandatory to prevent false alarms.
-    - **Files updated:** [[09-Verification-Pending/V-03-R3-Alignment-Harness]], [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[IEEE-DataPort-ADHD-Child-121]], [[00-Project-Overview]].
+    - **Files updated:** [[Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness]], [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[IEEE-DataPort-ADHD-Child-121]], [[00-Project-Overview]].
 
 ---
 
 ## R5 Runtime Inconsistencies & Preprocessing Standards (Resolved 2026-11-16)
-32. **Enforce Canonical Modern 10–20 Naming, Disjoint Frequency Bands, PREP Bad-Channel Rule, and Multi-Format Ingestion Standard.** Risk R5 in [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. Verified empirically via `scripts/r5_runtime_audit.py` on `data/adhdata.csv` and documented in [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]].
+32. **Enforce Canonical Modern 10–20 Naming, Disjoint Frequency Bands, PREP Bad-Channel Rule, and Multi-Format Ingestion Standard.** Risk R5 in [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. Verified empirically via `scripts/r5_runtime_audit.py` on `data/adhdata.csv` and documented in [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]].
     - **Canonical Modern 10–20 Channel Naming:**
       - Modern names `T7, T8, P7, P8` are the single mandatory standard across all code and documentation. `data/adhdata.csv` natively uses these modern names.
       - Ingestion normalizer in `scripts/data_loader.py` automatically maps legacy names (`T3->T7, T4->T8, T5->P7, T6->P8`) and EGI HydroCel 128 channels (`E45->T7, E108->T8, E58->P7, E96->P8, E11->Fz, E129/VREF->Cz`) on load.
@@ -178,12 +178,12 @@ This note tracks confirmed scope decisions, methodological standards, rejected i
     - **Multi-Format Container Ingestion & Environment Standard:**
       - Pipeline must accept `.csv` (IEEE-121), `.set` (HBN EEGLAB), `.bdf` (BioSemi), `.edf`, and `.fif`.
       - Native zero-dependency parser provided for CSV; MNE / HDF5 dependencies require isolated PEP 668 virtual environments (`python3 -m venv .venv`).
-    - **Files updated:** [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]], [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[Candidate-C5-Reliability-Screening-Workbench]], [[00-Project-Overview]].
+    - **Files updated:** [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]], [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[Candidate-C5-Reliability-Screening-Workbench]], [[00-Project-Overview]].
 
 ---
 
 ## R4 Multi-Condition Scope & DUA De-risking (Resolved 2026-11-16)
-33. **Establish CBCL Bifactor Specificity Contrast as Default Phase 2 Deliverable; Demote Binary ASD to Conditional Extension.** Risk R4 in [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. Documented in [[09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]].
+33. **Establish CBCL Bifactor Specificity Contrast as Default Phase 2 Deliverable; Demote Binary ASD to Conditional Extension.** Risk R4 in [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] is now resolved. Documented in [[Project_Knowledge_Base/09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]].
     - **Resolution of Contradiction:**
       - Elevating binary ASD classification to a co-equal headline contradicted the vault's own evaluation in [[Problem-Space-Map]] ("avoid as a headline") and [[Neurological-Conditions-Landscape]] (ranked 12th/12).
       - Furthermore, clinical ASD ground truth relies on K-SADS via the NITRC DUA, introducing third-party review latency that could jeopardize project completion.
@@ -193,7 +193,7 @@ This note tracks confirmed scope decisions, methodological standards, rejected i
     - **Conditional Exploratory Extension:**
       - Discrete $s_{\text{ASD}}$ classification is retained strictly as an exploratory extension, executed only if the NITRC DUA is approved within the Phase 2 timeline and yields $n_{\text{ASD}} \ge 100$ usable recordings.
       - The project deliverable is 100% self-contained and ready for college defense without the DUA.
-    - **Files updated:** [[09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]], [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[Candidate-C5-Reliability-Screening-Workbench]], [[00-Project-Overview]].
+    - **Files updated:** [[Project_Knowledge_Base/09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]], [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]], [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[Candidate-C5-Reliability-Screening-Workbench]], [[00-Project-Overview]].
 
 ---
 

@@ -78,12 +78,12 @@ By testing whether $F_{\text{attention}}$, $F_{\text{internalizing}}$, and $F_{\
 
 ## 3. Specifications Updated Vault-Wide
 
-1. **[[04-Project-Ideas/Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]]:**
+1. **[[Project_Knowledge_Base/04-Project-Ideas/Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]]:**
    - Section 7 renamed to: *Transdiagnostic Specificity Contrast (CBCL Bifactors) & Conditional ASD Extension on HBN-EEG*.
    - Objective 5 explicitly framed: Default is CBCL attention vs externalizing/internalizing specificity contrast. $s_{\text{ASD}}$ marked as an exploratory extension contingent on DUA approval.
-2. **[[04-Project-Ideas/Candidate-C5-Reliability-Screening-Workbench]]:**
+2. **[[Project_Knowledge_Base/04-Project-Ideas/Candidate-C5-Reliability-Screening-Workbench]]:**
    - Panel 1 clinical gauge: Phase 1 displays $s_{\text{ADHD}}$ and AQI evidence score. Phase 2 default displays transdiagnostic attention specificity vs externalizing/internalizing index. $s_{\text{ASD}}$ gauge rendered conditionally only when DUA labels are present.
-3. **[[07-Decisions/Decision-Log]]:**
+3. **[[Project_Knowledge_Base/07-Decisions/Decision-Log]]:**
    - Added **Commitment 33** locking this hierarchy into project governance.
 
 ---

@@ -25,10 +25,10 @@ Each row below has a **kill condition** and a **verification action**.
 | # | Risk | Severity | Nature | Status |
 |---|---|---|---|---|
 | R1 | The "leak-free ceiling 0.74–0.79" is stated as a *ceiling* but its top value is REVE's *best foundation model* score — so the ceiling and the SOTA are the same number | **High** | Logic / framing | ✅ **CLOSED 2026-11-16** — Framing fixed vault-wide; headline is calibration/PPV rescue (Commitment 28) |
-| R2 | ~~oAEC-then-Riemannian is **not** guaranteed SPD~~ → **RESOLVED 2026-11-16**: pairwise-sym oAEC fails PSD in up to 78% of band-limited windows; global Löwdin does not. Fix + guard implemented. See [[09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]] | ~~High~~ Closed | Mathematics | ✅ **CLOSED 2026-11-16** — Global Löwdin mandated; `ensure_spd()` guard enforced (Commitment 29) |
-| R3 | Riemannian per-subject alignment may **delete the ADHD signal** → Empirical drop confirmed on real IEEE-121 data (0.9055 → 0.7995, spec 0.88 → 0.72), consistent with Trap 2 (signal deletion). Dual-Path Trait + State architecture locked as safeguard (Commitments 30, 31). Full recovery pending dual-path ablation. Artifact-only classifier reaches 0.8089 AUROC (`scripts/r4_artifact_only.py`), proving necessity of AQI gate. | High | Design validity | ⚡ **DE-RISKED 2026-11-16** — Empirical drop verified; dual-path locked; see [[09-Verification-Pending/V-03-R3-Alignment-Harness]] |
-| R4 | Objective 5 (ADHD+ASD dual head) inherits the vault's own "ASD is ill-posed / avoid as a headline" verdict, and is gated on a DUA that may not arrive → Decoupled Phase 2 from DUA. Default deliverable established as public CBCL bifactor specificity contrast (`attention` vs `externalizing`/`internalizing`, 0 DUA). Binary $s_{\text{ASD}}$ demoted to conditional exploratory extension. | High | Scope / schedule | ⚡ **DE-RISKED 2026-11-16** — Zero DUA dependency; see [[09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]] |
-| R5 | Electrode / band / file-format inconsistencies that will make HBN and IEEE-121 code fail silently at runtime → Modern `T7, T8, P7, P8` verified in CSV; oscillatory ladder locked (`4–8, 8–13, 13–30`); EMG/gamma spectral confound surfaced; PREP rule adopted (with >4 channel attrition tracking); unified loader deployed (`scripts/data_loader.py`). | Medium | Implementation | ⚡ **DE-RISKED 2026-11-16** — Loaders & normalizers deployed; see [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]] |
+| R2 | ~~oAEC-then-Riemannian is **not** guaranteed SPD~~ → **RESOLVED 2026-11-16**: pairwise-sym oAEC fails PSD in up to 78% of band-limited windows; global Löwdin does not. Fix + guard implemented. See [[Project_Knowledge_Base/09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]] | ~~High~~ Closed | Mathematics | ✅ **CLOSED 2026-11-16** — Global Löwdin mandated; `ensure_spd()` guard enforced (Commitment 29) |
+| R3 | Riemannian per-subject alignment may **delete the ADHD signal** → Empirical drop confirmed on real IEEE-121 data (0.9055 → 0.7995, spec 0.88 → 0.72), consistent with Trap 2 (signal deletion). Dual-Path Trait + State architecture locked as safeguard (Commitments 30, 31). Full recovery pending dual-path ablation. Artifact-only classifier reaches 0.8089 AUROC (`scripts/r4_artifact_only.py`), proving necessity of AQI gate. | High | Design validity | ⚡ **DE-RISKED 2026-11-16** — Empirical drop verified; dual-path locked; see [[Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness]] |
+| R4 | Objective 5 (ADHD+ASD dual head) inherits the vault's own "ASD is ill-posed / avoid as a headline" verdict, and is gated on a DUA that may not arrive → Decoupled Phase 2 from DUA. Default deliverable established as public CBCL bifactor specificity contrast (`attention` vs `externalizing`/`internalizing`, 0 DUA). Binary $s_{\text{ASD}}$ demoted to conditional exploratory extension. | High | Scope / schedule | ⚡ **DE-RISKED 2026-11-16** — Zero DUA dependency; see [[Project_Knowledge_Base/09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]] |
+| R5 | Electrode / band / file-format inconsistencies that will make HBN and IEEE-121 code fail silently at runtime → Modern `T7, T8, P7, P8` verified in CSV; oscillatory ladder locked (`4–8, 8–13, 13–30`); EMG/gamma spectral confound surfaced; PREP rule adopted (with >4 channel attrition tracking); unified loader deployed (`scripts/data_loader.py`). | Medium | Implementation | ⚡ **DE-RISKED 2026-11-16** — Loaders & normalizers deployed; see [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]] |
 | R6 | (Honest) My earlier ".edf" flag may have been wrong about your inputs — you build the CSV→`.edf` step yourself | Low | Reviewer error | ✅ Acknowledged |
 
 ---
@@ -73,7 +73,7 @@ but potentially above it — making any comparison to it even more fraught.
 
 ## R2 — oAEC is not proven SPD, and the Riemannian stage depends on it
 
-> **STATUS: RESOLVED 2026-11-16.** Verified by simulation (`scripts/r2_oaec_spd_test.py`) and fixed with a runtime guard (`scripts/spd_guard.py`). Full result: [[09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]]. The section below is retained as the original finding; read the resolution note for the decision.
+> **STATUS: RESOLVED 2026-11-16.** Verified by simulation (`scripts/r2_oaec_spd_test.py`) and fixed with a runtime guard (`scripts/spd_guard.py`). Full result: [[Project_Knowledge_Base/09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]]. The section below is retained as the original finding; read the resolution note for the decision.
 
 **The claim.** [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]] §6 Trap 1 asserts:
 
@@ -134,7 +134,7 @@ manifold validity*" — is unsupported, and a mathematically literate examiner w
 > 2. **Artifact Gating Question Answered:** An artifact-only classifier (EMG 30–60 Hz + blink + amplitude + duration) on this exact data achieves **AUROC = 0.7784** — virtually matching the literature's published frontier (~0.79). This proves the vault's core premise: uncleaned classifiers exploit class-correlated artifact structure.
 >
 > **Architectural Mandate:** The **Dual-Path Trait + State Decomposition** (Trap 2 rescue) is locked into Stage 3 (Commitment 31). Scale-invariant aperiodic exponent $\chi_i$ must feed as unaligned node features to preserve trait separation while the Riemannian stream isolates dynamic flexibility.
-> Full result documentation: [[09-Verification-Pending/V-03-R3-Alignment-Harness]].
+> Full result documentation: [[Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness]].
 
 **The claim.** The specification §3 Objective 4 and §7.2 state that per-subject Riemannian alignment
 "zeroes out individual skull/impedance baseline offsets" to rescue specificity (44.44% → higher).
@@ -171,7 +171,7 @@ the aperiodic-fingerprint probe (A4).
 
 ## R4 — The ASD half is the part the vault already told you to avoid ✅ RESOLVED 2026-11-16
 
-**Resolution summary (executed 2026-11-16):** Fully resolved and de-risked via [[09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]] and [[Decision-Log]] Commitment 33.
+**Resolution summary (executed 2026-11-16):** Fully resolved and de-risked via [[Project_Knowledge_Base/09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]] and [[Decision-Log]] Commitment 33.
 
 1. **Resolution of contradiction:** The specification no longer promotes binary ASD classification to a co-equal headline. This aligns with [[Problem-Space-Map]] ("avoid as a headline") and [[Neurological-Conditions-Landscape]].
 2. **Primary / Default Phase 2 target (Zero DUA):** Established the **Transdiagnostic CBCL Bifactor Specificity Contrast** (decoding `attention` vs. proving invariance to `externalizing` and `internalizing`) under the unified AQI Selective Abstention Gate as the core Phase 2 deliverable. This runs on public HBN BIDS/S3 data immediately with **zero DUA required**.
@@ -184,13 +184,13 @@ the aperiodic-fingerprint probe (A4).
 (a) The vault's own verdict contradicted it: [[Problem-Space-Map]] §4 advised "avoid as a headline" and [[Neurological-Conditions-Landscape]] ranked ASD 12th of 12 as ill-posed.
 (b) It was gated on NITRC HBN DUA approval for K-SADS ground truth, leaving Phase 2 vulnerable to third-party delays.
 
-**Resolution adopted (Commitment 33):** Defaulted to public CBCL bifactors for Phase 2 transdiagnostic specificity; demoted $s_{\text{ASD}}$ to conditional exploratory extension. Zero DUA blocker remains. See [[09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]].
+**Resolution adopted (Commitment 33):** Defaulted to public CBCL bifactors for Phase 2 transdiagnostic specificity; demoted $s_{\text{ASD}}$ to conditional exploratory extension. Zero DUA blocker remains. See [[Project_Knowledge_Base/09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]].
 
 ---
 
 ## R5 — Runtime traps: names, bands, formats ✅ RESOLVED 2026-11-16
 
-**Resolution summary (executed 2026-11-16):** Fully audited and resolved via `scripts/r5_runtime_audit.py` and `scripts/data_loader.py`. Detailed verification notes and empirical audit output in [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]]. Governing decision: [[Decision-Log]] Commitment 32.
+**Resolution summary (executed 2026-11-16):** Fully audited and resolved via `scripts/r5_runtime_audit.py` and `scripts/data_loader.py`. Detailed verification notes and empirical audit output in [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]]. Governing decision: [[Decision-Log]] Commitment 32.
 
 1. **Electrode names:** Verified that `data/adhdata.csv` natively uses modern names (`T7, T8, P7, P8`). Legacy names (`T3–T6`) and EGI 128 nets are automatically canonicalized on load to `STANDARD_1020_19`.
 2. **Frequency bands:** Enforced 100% disjoint clinical bands: `theta 4.0–8.0 Hz`, `alpha 8.0–13.0 Hz`, `beta 13.0–30.0 Hz` with 0 bin overlap. SpecParam fit range standard: `1.0–40.0 Hz` ($R^2 \ge 0.85$).
@@ -206,7 +206,7 @@ the aperiodic-fingerprint probe (A4).
 | **Input format** | Spec §9 + the agent's diagram: `.edf` upload | IEEE-121 ships as **CSV**; HBN ships as **EEGLAB `.set`/BDF**. Neither is `.edf`. | **DONE.** Unified loader accepts `.csv`, `.set`, `.bdf`, `.edf`, and `.fif`. |
 | **HBN `.set` reader** | Not mentioned anywhere | MNE needs `pymatreader` for `.set`, and `mne[hdf5]` for MAT v7.3 files >2 GB — HBN releases are far larger than 2 GB. | **DONE.** Documented PEP 668 virtual environment configuration in `scripts/data_loader.py` and `scripts/README.md`. |
 
-**Verification action completed (2026-11-16).** Audited all 121 subjects on `data/adhdata.csv`: verified sampling frequency (128 Hz), confirmed raw columns natively use modern 10–20 names (`T7, T8, P7, P8`), proved naive 3 SD drops healthy posterior alpha while PREP reference rule passes, and verified multi-format ingestion engine in `scripts/data_loader.py`. See [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]].
+**Verification action completed (2026-11-16).** Audited all 121 subjects on `data/adhdata.csv`: verified sampling frequency (128 Hz), confirmed raw columns natively use modern 10–20 names (`T7, T8, P7, P8`), proved naive 3 SD drops healthy posterior alpha while PREP reference rule passes, and verified multi-format ingestion engine in `scripts/data_loader.py`. See [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]].
 
 ---
 
@@ -261,9 +261,9 @@ Recovery of the trait signal will be measured when the dual-path model is ablate
 Artifact-only classifier reaches 0.8089 ± 0.0664 AUROC under repeated 5-fold CV (`scripts/r4_artifact_only.py`,
 `results/r4_artifact_only.json`), proving classifiers without an AQI gate exploit muscle/blink artifacts. See [[Decision-Log]] Commitment 31.
 
-**R5 is de-risked and implemented (2026-11-16).** Channel aliasing normalizer deployed; contiguous disjoint oscillatory ladder locked (`4–8, 8–13, 13–30 Hz`); EMG/gamma spectral confound surfaced; SpecParam fit standardized to `1–40 Hz` ($R^2 \ge 0.85$); PREP reference bad-channel rule adopted with mandatory per-group attrition reporting when >4 channels fail; multi-format loader implemented supporting `.csv`, `.set`, `.bdf`, `.edf`, `.fif`. See [[09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]] and [[Decision-Log]] Commitment 32.
+**R5 is de-risked and implemented (2026-11-16).** Channel aliasing normalizer deployed; contiguous disjoint oscillatory ladder locked (`4–8, 8–13, 13–30 Hz`); EMG/gamma spectral confound surfaced; SpecParam fit standardized to `1–40 Hz` ($R^2 \ge 0.85$); PREP reference bad-channel rule adopted with mandatory per-group attrition reporting when >4 channels fail; multi-format loader implemented supporting `.csv`, `.set`, `.bdf`, `.edf`, `.fif`. See [[Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps]] and [[Decision-Log]] Commitment 32.
 
-**R4 is de-risked and re-scoped (2026-11-16).** Multi-condition Phase 2 scope de-risked: CBCL bifactor specificity contrast is primary/default (0 DUA requirement); binary $s_{\text{ASD}}$ demoted to conditional exploratory extension. See [[09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]] and [[Decision-Log]] Commitment 33.
+**R4 is de-risked and re-scoped (2026-11-16).** Multi-condition Phase 2 scope de-risked: CBCL bifactor specificity contrast is primary/default (0 DUA requirement); binary $s_{\text{ASD}}$ demoted to conditional exploratory extension. See [[Project_Knowledge_Base/09-Verification-Pending/V-05-R4-RESOLVED-ASD-Scope-and-DUA]] and [[Decision-Log]] Commitment 33.
 
 ## Connections
 - [[00-Project-Overview]] · [[Decision-Log]] · [[Assumptions-Register]] · [[Reading-Queue]]

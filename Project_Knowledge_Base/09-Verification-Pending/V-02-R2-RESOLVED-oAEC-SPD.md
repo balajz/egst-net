@@ -30,7 +30,7 @@ resolves: R2
 > correlation matrix … the resulting volume-conduction-free connectivity matrix **remains
 > strictly Positive Semi-Definite**."
 
-The review ([[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] R2) objected: orthogonalised
+The review ([[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] R2) objected: orthogonalised
 AEC as implemented in real libraries is **pairwise and symmetrised by averaging** scalars — not a
 Gram matrix — so the proof does not apply.
 
@@ -135,7 +135,7 @@ silently repair. This is the same epistemic move as the per-group attrition tabl
 | [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]] §6 Trap 1 | Corrected: the PSD claim holds **only** for globally-orthogonalised AEC; pairwise-symmetrised oAEC must be repaired or replaced |
 | [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]] §3 Stage 2 | Stage 2 now specifies **joint** Löwdin orthogonalisation, and names the library-default construction as a trap |
 | [[Candidate-C5-Reliability-Screening-Workbench]] | Reliability panel must log the SPD correction statistics |
-| [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] | R2 moved from *pending* to *resolved* |
+| [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] | R2 moved from *pending* to *resolved* |
 
 ---
 
@@ -152,7 +152,7 @@ silently repair. This is the same epistemic move as the per-group attrition tabl
 ---
 
 ## 8. Connections
-- [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] (parent register — R2 now closed)
+- [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] (parent register — R2 now closed)
 - [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]] (the note corrected)
 - [[Candidate-C5-Reliability-Screening-Workbench]] (where the guard is reported to the user)
 - [[Dynamic-Functional-Connectivity]] · [[Kernel-Matrix-Based-Transfer-Entropy]]

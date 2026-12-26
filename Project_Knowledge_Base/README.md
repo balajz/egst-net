@@ -1,16 +1,18 @@
-# Project Knowledge Base
+# EGST-Net Knowledge Base
 
-**Calibrated, Artifact-Aware Paediatric EEG Screening via Riemannian-Tangent Spatio-Temporal Graph Learning with Selective Abstention**
+**Evidence-Gated Spatiotemporal Network**
 
 ---
 
 ## 1. Short Description
 
-This knowledge base documents an offline desktop research workbench for paediatric EEG. The system
+EGST-Net is an offline desktop research workbench for paediatric EEG. The system
 accepts a 19-channel recording and returns a calibrated screening index with supporting evidence or
 an *"insufficient evidence — abstain"* outcome. The primary benchmark uses EEG collected during a
 visual counting task. Resting-state recordings are a separate evaluation source.
 [Data sources](11_Data_and_Information_Flow.md)
+
+The **evidence gate** determines whether recording quality supports a score. The **spatiotemporal network** is the planned model for learning relationships among scalp electrodes across successive EEG windows. [Project overview](01_Project_Overview.md)
 
 ## 2. Research Domain
 
@@ -110,6 +112,18 @@ Recording ──▶ Ingestion & Canonicalisation ──▶ AQI Scoring ──▶
 ```
 Project_Knowledge_Base/
 ├── README.md
+├── 00-Project-Statement.md
+├── 00-Project-Overview.md
+├── Reading-Queue.md
+├── 01-Research-Papers/
+├── 02-Research-Areas/
+├── 03-Research-Opportunities/
+├── 04-Project-Ideas/
+├── 05-Technical-Concepts/
+├── 06-Research-Log/
+├── 07-Decisions/
+├── 08-Datasets/
+├── 09-Verification-Pending/
 ├── 01_Project_Overview.md
 ├── 02_Abstract_and_Keywords.md
 ├── 03_Introduction_and_Problem_Statement.md
@@ -143,6 +157,8 @@ Project_Knowledge_Base/
 
 | If you need to understand… | Read |
 |---|---|
+| What EGST-Net must deliver | [Project specification](00-Project-Statement.md) and [project overview](01_Project_Overview.md) |
+| How the project developed | [Research overview](00-Project-Overview.md), [decision log](07-Decisions/Decision-Log.md), and [reading queue](Reading-Queue.md) |
 | The problem and why it matters | 03, 04 |
 | What exactly is being built | [Desktop architecture](07_System_Architecture.md) and [EEG modules](08_Module_Descriptions.md) |
 | How it computes | 09, 10, 12 |

@@ -9,7 +9,9 @@ status: canonical-specification
 version: 2.0
 ---
 
-# Project Statement — Calibrated, Artifact-Aware Paediatric EEG Screening Workbench
+# EGST-Net Project Statement
+
+**Evidence-Gated Spatiotemporal Network**
 
 > **This note is the canonical, self-consistent statement of the project.** It supersedes earlier prose in
 > the vault wherever the two disagree. It contains **no experimental results** — every number below is
@@ -23,10 +25,10 @@ version: 2.0
 
 ## 1. One-Sentence Statement
 
-We build an offline desktop research workbench that takes one child's 19-channel EEG and returns a
+EGST-Net is an offline desktop research workbench that takes one child's 19-channel EEG and returns a
 **calibrated screening index with supporting evidence** or an *"insufficient evidence — abstain"*
 outcome. The primary benchmark uses EEG recorded during a visual counting task. Resting-state evaluation
-uses a separately assessed cohort. [Data sources](Project_Knowledge_Base/11_Data_and_Information_Flow.md)
+uses a separately assessed cohort. [Data sources](11_Data_and_Information_Flow.md)
 
 ## 2. Extended Statement (the paragraph a committee reads)
 
@@ -110,7 +112,7 @@ carries a stability metric.
 
 Flutter renders the desktop workbench. A local Go server manages jobs and SQLite storage and calls the
 Python EEG engine through gRPC. The packaged app starts both helpers when the user opens it.
-[Technology stack](Project_Knowledge_Base/13_Technology_Stack.md)
+[Technology stack](13_Technology_Stack.md)
 
 ## 6. Hypotheses (stated before measurement, each with a kill condition)
 

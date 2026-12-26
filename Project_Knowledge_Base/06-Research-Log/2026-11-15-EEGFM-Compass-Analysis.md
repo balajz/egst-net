@@ -12,7 +12,7 @@ tags:
 
 ## What Arrived
 
-A *National Science Review* review + benchmark: 55 EEG foundation models taxonomised, 12 open-source FMs + 8 specialists benchmarked across 13 datasets / 9 BCI paradigms, in LOSO and within-subject few-shot scenarios, with full fine-tuning vs linear probing ([note](Liu-2026-EEG-FM-Compass-Benchmark)).
+A *National Science Review* review + benchmark: 55 EEG foundation models taxonomised, 12 open-source FMs + 8 specialists benchmarked across 13 datasets / 9 BCI paradigms, in LOSO and within-subject few-shot scenarios, with full fine-tuning vs linear probing ([note](../01-Research-Papers/Liu-2026-EEG-FM-Compass-Benchmark.md)).
 
 ## The One-Sentence Reading
 

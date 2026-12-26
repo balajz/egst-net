@@ -5,13 +5,13 @@ only NumPy. They exist so that a claim in the knowledge base can be *checked* ra
 
 | Script | Checks | Vault note | Runtime |
 |---|---|---|---|
-| `r2_oaec_spd_test.py` | Is orthogonalised envelope correlation PSD? Compares pairwise-symmetrised oAEC vs global Löwdin AEC across 4 signal regimes, 200 trials each | `09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD.md` | ~12 s |
+| `r2_oaec_spd_test.py` | Is orthogonalised envelope correlation PSD? Compares pairwise-symmetrised oAEC vs global Löwdin AEC across 4 signal regimes, 200 trials each | [Connectivity verification](../Project_Knowledge_Base/09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD.md) | ~12 s |
 | `spd_guard.py` | Production helper + self-check: `aec_global_lowdin()`, `ensure_spd()`, `spd_report()` | same | <1 s |
-| `r3_alignment_ablation.py` | **Alignment-signal ablation**: does Riemannian per-subject alignment raise specificity without destroying AUROC? 4 arms, participant-level CV | `09-Verification-Pending/V-03-R3-Alignment-Harness.md` | ~5 s synthetic; ~47 s on real IEEE-121 |
+| `r3_alignment_ablation.py` | **Alignment-signal ablation**: does Riemannian per-subject alignment raise specificity without destroying AUROC? 4 arms, participant-level CV | [Alignment harness](../Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness.md) | ~5 s synthetic; ~47 s on real IEEE-121 |
 | `r3_harness_selftest.py` | Structural self-test for the R3 harness | same | ~3 s |
 | `r3b_permutation_test.py` | Permutation null over cached features (200 permutations) to assess split noise and significance | same | ~10–15 min |
-| `r4_artifact_only.py` | Standalone evaluation of non-neural artifact classifier (EMG, blinks, duration, variance) and EMG/gamma correlation | `09-Verification-Pending/V-03-R3-Alignment-Harness.md` | ~7 s |
-| `r5_runtime_audit.py` | **R5 Runtime Traps Verification**: Audits CSV schema, modern channel aliases, band disjointness, bad-channel rules (naive vs PREP), format dependencies | `09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps.md` | ~4 s |
+| `r4_artifact_only.py` | Standalone evaluation of non-neural artifact classifier (EMG, blinks, duration, variance) and EMG/gamma correlation | [Alignment harness](../Project_Knowledge_Base/09-Verification-Pending/V-03-R3-Alignment-Harness.md) | ~7 s |
+| `r5_runtime_audit.py` | **R5 Runtime Traps Verification**: Audits CSV schema, modern channel aliases, band disjointness, bad-channel rules (naive vs PREP), format dependencies | [Runtime audit](../Project_Knowledge_Base/09-Verification-Pending/V-04-R5-RESOLVED-Runtime-Traps.md) | ~4 s |
 | `data_loader.py` | Unified multi-format EEG loader (`.csv`, `.set`, `.bdf`, `.edf`, `.fif`) with automatic 10-20 canonicalization and PEP 668 venv diagnostics | same | <1 s |
 
 ## Requirements

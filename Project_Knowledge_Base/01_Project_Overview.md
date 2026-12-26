@@ -1,9 +1,11 @@
-# 01 — Project Overview
+# 01 — EGST-Net Project Overview
 
 ## 1. Research Identity
 
 | Attribute | Value |
 |---|---|
+| Project and application name | EGST-Net |
+| Full name | Evidence-Gated Spatiotemporal Network |
 | Working title | Calibrated, Artifact-Aware Paediatric EEG Screening via Riemannian-Tangent Spatio-Temporal Graph Learning with Selective Abstention |
 | Research domain | Neuro-AI / clinical decision support |
 | Subdomain | Scalp EEG signal processing and machine learning |
@@ -11,6 +13,11 @@
 | Classification | Applied machine learning; measurement science; critical benchmark evaluation |
 | Modality | Scalp EEG. IEEE-121 uses 19 channels at 128 Hz during a visual counting task. Resting-state EEG is assessed separately. |
 | Population | Paediatric neurodevelopmental screening (attention-deficit/hyperactivity disorder as the primary target construct) |
+
+### What the name means
+
+- **EG stands for Evidence-Gated.** The system checks for recording artifacts and assesses whether enough usable EEG remains to support a screening score. It can return **Insufficient evidence** with a reason when the recording fails that check.
+- **ST-Net stands for Spatiotemporal Network.** The planned model represents the spatial relationships among EEG electrodes as a graph and models how their connectivity changes across successive recording windows. [System architecture](07_System_Architecture.md)
 
 ## 2. What the Project Proposes
 

@@ -12,7 +12,7 @@ tags:
 
 - **Authors in v1.** Fanqi Shen, Enhong Yang, Jiahe Li, Junru Hong, Xiaoran Pan, Zhizhang Yuan, Meng Li, and Yang Yang. [Paper, v1](https://arxiv.org/abs/2602.11558v1)
 - **Code.** The revised paper links to the public Brain4FMs repository. [GitHub](https://github.com/wajtsq/Brain4FMs) · [Paper, v2](https://arxiv.org/abs/2602.11558v2)
-- **Scope.** This research note reviews v1, which evaluated 15 brain foundation models on 18 EEG and intracranial EEG datasets. The revised v2 benchmark evaluates 17 models on 21 datasets. [Reference index and dataset list](../Project_Knowledge_Base/23_Reference_Papers_and_Repositories.md)
+- **Scope.** This research note reviews v1, which evaluated 15 brain foundation models on 18 EEG and intracranial EEG datasets. The revised v2 benchmark evaluates 17 models on 21 datasets. [Reference index and dataset list](../23_Reference_Papers_and_Repositories.md)
 
 ---
 

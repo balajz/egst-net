@@ -1,6 +1,10 @@
-# Artifact-Aware EEG Screening Workbench for ADHD
+# EGST-Net
+
+**Evidence-Gated Spatiotemporal Network**
 
 An offline desktop research app for paediatric EEG. The user selects an EEG recording and receives a calibrated screening score when the evidence supports one. If signal quality is insufficient, the app reports that outcome and explains why. The research question is whether withholding unreliable scores reduces false positives at a target sensitivity of 80% while retaining useful coverage.
+
+**Evidence-gated** refers to the quality checks that determine whether the app releases a score. **Spatiotemporal network** refers to the model designed to learn relationships among EEG electrodes and how those relationships change across recording windows.
 
 ## What the desktop app shows
 
@@ -36,7 +40,8 @@ uv run --no-project --python 3.12 --with numpy python -B scripts/r3_harness_self
 
 ## Project documentation
 
-- [Research specification](00-Project-Statement.md) and [project overview](Project_Knowledge_Base/01_Project_Overview.md)
+- [EGST-Net knowledge base](Project_Knowledge_Base/README.md)
+- [Research specification](Project_Knowledge_Base/00-Project-Statement.md) and [project overview](Project_Knowledge_Base/01_Project_Overview.md)
 - [Technology stack and distribution](Project_Knowledge_Base/13_Technology_Stack.md)
 - [Architecture and communication contracts](Project_Knowledge_Base/07_System_Architecture.md)
 - [Data flow and storage](Project_Knowledge_Base/11_Data_and_Information_Flow.md)

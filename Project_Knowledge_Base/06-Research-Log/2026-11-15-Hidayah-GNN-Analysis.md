@@ -10,7 +10,7 @@ tags:
 # Session Log: 2026-11-15 — Hidayah et al. (2026), Multimodal GNN with Leakage-Aware Evaluation
 
 ## What Arrived
-A multimodal fMRI paper: ChebGCN over population graphs (rs-fMRI dynamic-FC stability + sMRI volumes + demographics) for ADHD/ASD/HC, evaluated under three protocols that progressively close leakage routes. 564 subjects, 10-fold CV, 14.6 pp drop from loosest to strictest protocol ([note](Hidayah-2026-Multimodal-GNN-ADHD-ASD)).
+A multimodal fMRI paper: ChebGCN over population graphs (rs-fMRI dynamic-FC stability + sMRI volumes + demographics) for ADHD/ASD/HC, evaluated under three protocols that progressively close leakage routes. 564 subjects, 10-fold CV, 14.6 pp drop from loosest to strictest protocol ([note](../01-Research-Papers/Hidayah-2026-Multimodal-GNN-ADHD-ASD.md)).
 
 ## The One-Sentence Reading
 **It is right about its thesis and wrong about its result.** The thesis — that protocol choice dominates reported performance — is supported by its own ladder. The result — that the framework has "genuine discriminative capability" — is confounded by consortium and site, and the evidence is visible in the paper's own demographic tables.

@@ -18,7 +18,7 @@ Purpose: stop re-reading papers we already screened, and keep a record of *why* 
 ## 2. Open Questions (answered by reading and reasoning, not by running code)
 *These are things to resolve on paper. Nothing in this vault gets executed, downloaded, trained, or simulated.*
 
-> **Product-layer obligations (added 2026-11-16).** [[Candidate-C5-Reliability-Screening-Workbench]] converted several open questions into *gates*: the Phase 2 `s_ASD` gauge stays unbuilt until the NITRC DUA is approved **and** the usable ASD `n` is confirmed; the input-format question (`.set`/`.bdf`/`.edf`) is now a hard product constraint; and the aperiodic-fingerprint question is explicitly *cohort-level only*. The risk rows that decide these are in [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]].
+> **Product-layer obligations (added 2026-11-16).** [[Candidate-C5-Reliability-Screening-Workbench]] converted several open questions into *gates*: the Phase 2 `s_ASD` gauge stays unbuilt until the NITRC DUA is approved **and** the usable ASD `n` is confirmed; the input-format question (`.set`/`.bdf`/`.edf`) is now a hard product constraint; and the aperiodic-fingerprint question is explicitly *cohort-level only*. The risk rows that decide these are in [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]].
 
 | Question | Why it is open | What would close it |
 |---|---|---|

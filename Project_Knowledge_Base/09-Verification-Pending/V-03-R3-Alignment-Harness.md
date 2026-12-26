@@ -121,8 +121,8 @@ The script prints one of three verdicts:
 ---
 
 ## 7. Connections
-- [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] — R3 is the parent risk row
-- [[09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]] — the guard R3 depends on
+- [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] — R3 is the parent risk row
+- [[Project_Knowledge_Base/09-Verification-Pending/V-02-R2-RESOLVED-oAEC-SPD]] — the guard R3 depends on
 - [[Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]] — Trap 2 (the design this tests)
 - [[Unsupervised-Alignment-Leverage]] — the +14 pp claim being stress-tested
 - [[Subject-Level-Evaluation-Hygiene]] · [[Decision-Log]] commitments 6, 7, 12

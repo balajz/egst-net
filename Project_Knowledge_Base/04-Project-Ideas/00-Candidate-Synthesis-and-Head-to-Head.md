@@ -46,7 +46,7 @@ Before picking a project, you have to answer **one philosophical question** ([[A
 
 ## 3. Head-to-Head Scorecard: The Base-Paper Upgrade + Vault Candidates
 
-> **Status note (2026-11-16):** the selection is settled — **C0 is the engine (Commitment 26) and C5 is the product layer (Commitment 27)**, specified in [[Candidate-C5-Reliability-Screening-Workbench]]. The `[SELECTED]` marker on C0 and `[NEW SYNTHESIS]` (C5) are now historical labels; C1, C2, C3 and C4 remain live only as modules inside C5 or as fallbacks if a gating test fails ([[09-Verification-Pending/V-01-Risk-Register-2026-11-16]]).
+> **Status note (2026-11-16):** the selection is settled — **C0 is the engine (Commitment 26) and C5 is the product layer (Commitment 27)**, specified in [[Candidate-C5-Reliability-Screening-Workbench]]. The `[SELECTED]` marker on C0 and `[NEW SYNTHESIS]` (C5) are now historical labels; C1, C2, C3 and C4 remain live only as modules inside C5 or as fallbacks if a gating test fails ([[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]]).
 
 | Candidate | Quadrant & Target | Core Thesis / Deliverable | Data & Compute Feasibility | Defensible Novelty | Main Vulnerability / Kill Condition |
 |---|---|---|---|---|---|

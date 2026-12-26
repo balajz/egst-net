@@ -15,7 +15,7 @@ status: RESOLVED
 **Status: RESOLVED (2026-11-16)**
 **Code artifact:** `scripts/r5_runtime_audit.py`
 **Output artifact:** `results/r5_runtime_audit.json`
-**Formal Decision:** [[07-Decisions/Decision-Log]] Commitment 32
+**Formal Decision:** [[Project_Knowledge_Base/07-Decisions/Decision-Log]] Commitment 32
 
 ---
 
@@ -100,6 +100,6 @@ We evaluated both bad-channel criteria across a **20-subject spot check** from t
 ---
 
 ## 4. Connections
-- Risk Register: [[09-Verification-Pending/V-01-Risk-Register-2026-11-16]] R5
-- Decisions: [[07-Decisions/Decision-Log]] Commitment 32
-- Specifications: [[04-Project-Ideas/Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[04-Project-Ideas/Candidate-C5-Reliability-Screening-Workbench]]
+- Risk Register: [[Project_Knowledge_Base/09-Verification-Pending/V-01-Risk-Register-2026-11-16]] R5
+- Decisions: [[Project_Knowledge_Base/07-Decisions/Decision-Log]] Commitment 32
+- Specifications: [[Project_Knowledge_Base/04-Project-Ideas/Candidate-Baibulova-Upgrade-Riemann-ST-GraphFormer]], [[Project_Knowledge_Base/04-Project-Ideas/Candidate-C5-Reliability-Screening-Workbench]]
