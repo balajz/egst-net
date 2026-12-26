@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+    <title>Speech observations · EEG workbench</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, sans-serif;
+            background: #f0f4f3;
+            color: #152c2b;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        main { max-width: 52rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+        h1 { margin: 0.25rem 0 0.6rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; }
+        h2 { margin-top: 0; font-size: 1.2rem; }
+        p { line-height: 1.55; }
+        .context, label { font-weight: 700; }
+        .context, .hint { color: #3d5956; }
+        section {
+            margin-top: 1.4rem;
+            padding: clamp(1rem, 4vw, 1.6rem);
+            border: 1px solid #aec0bb;
+            border-radius: 0.85rem;
+            background: #fff;
+        }
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 12rem;
+            resize: vertical;
+            padding: 0.85rem;
+            border: 1px solid #647d78;
+            border-radius: 0.5rem;
+            font: 1rem/1.5 ui-monospace, monospace;
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+        button {
+            padding: 0.65rem 1rem;
+            border: 1px solid #155b50;
+            border-radius: 0.5rem;
+            background: #155b50;
+            color: #fff;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+        }
+        button.secondary { background: #fff; color: #155b50; }
+        :focus-visible { outline: 3px solid #1f786a; outline-offset: 3px; }
+        .error { color: #97270e; }
+        #error:empty, #status:empty { margin: 0; }
+        #matches { padding-left: 1.4rem; }
+        #matches:empty { display: none; }
+        #matches li { padding: 0.6rem 0; overflow-wrap: anywhere; }
+        #matches li + li { border-top: 1px solid #d7e0de; }
+        #matches p { margin: 0.2rem 0; }
+    </style>
+    <script src="echolalia.js" defer></script>
+    <script src="speech-observations.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <p class="context">EEG reliability workbench</p>
+            <h1>Speech observations</h1>
+            <p>Check a conversation transcript for possible immediate echolalia.</p>
+        </header>
+        <section aria-label="Transcript input">
+            <label for="transcript">Conversation transcript</label>
+            <p id="format" class="hint">Enter one spoken turn per line. Start each line with
+                <code>Adult:</code> or <code>Child:</code>.</p>
+            <textarea id="transcript" aria-describedby="format error" spellcheck="false"
+                autocomplete="off" autocapitalize="off"></textarea>
+            <div class="actions">
+                <button type="button" id="check">Check transcript</button>
+                <button type="button" id="example" class="secondary">Load scripted example</button>
+            </div>
+            <p id="error" class="error" role="alert"></p>
+            <noscript><p>Checking a transcript requires JavaScript.</p></noscript>
+        </section>
+        <section aria-labelledby="results">
+            <h2 id="results">Possible immediate echoes</h2>
+            <p class="hint">The checker looks for whole-turn repeats of at least three words within
+                the preceding two turns. Review each pair in context. Echoes can occur during ordinary
+                conversation and prompted repetition.</p>
+            <p id="status" role="status"></p>
+            <ol id="matches"></ol>
+        </section>
+    </main>
+</body>
+</html>
