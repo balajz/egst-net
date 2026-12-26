@@ -12,9 +12,9 @@ tags:
 
 # Hidayah, Wiharto & Suryani (2026) — Multimodal ChebGCN for ADHD/ASD/HC with Leakage-Aware Evaluation
 
-- **Citation:** Hidayah, C., Wiharto, & Suryani, E. (2026). *A Multimodal Graph Neural Network for Multiclass ADHD and ASD Classification with Leakage-Aware Evaluation.* Journal of Electronics, Electromedical Engineering, and Medical Informatics (JEEEMI), 8(4), 1354–1370. [DOI: 10.35882/jeeemi.v7i3.948](https://doi.org/10.35882/jeeemi.v7i3.948)
+- **Citation.** Hidayah, C., Wiharto, and Suryani, E. (2026). *A Multimodal Graph Neural Network for Multiclass ADHD and ASD Classification with Leakage-Aware Evaluation*. Journal of Electronics, Electromedical Engineering, and Medical Informatics (JEEEMI), 8(4), 1354–1370. [Publisher's article record](https://jeeemi.org/index.php/jeeemi/article/view/1801)
 - **Affiliations:** Universitas Sebelas Maret, Surakarta, Indonesia.
-- **Provenance flags:** the DOI encodes `v7i3` while the header says Vol. 8 No. 4; received April 2025 → accepted June 2025 → "available online 27 June 2025" → copyright 2026 in an October 2026 issue. The timeline and the volume/DOI disagree. Not disqualifying, but **verify the version of record before quoting a number.**
+- **Citation metadata.** Use DOI [10.35882/jeeemi.v8i4.1801](https://doi.org/10.35882/jeeemi.v8i4.1801) from the publisher's article record. The PDF footer carries an older DOI and date metadata.
 - **Code:** "available from the corresponding author upon reasonable request." No repository. Single seed (42).
 
 ---

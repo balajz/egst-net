@@ -6,10 +6,11 @@
 
 ## 1. Short Description
 
-This knowledge base documents a research project that develops an offline, locally runnable
-screening workbench for paediatric resting-state EEG. The system accepts a 19-channel recording
-and produces a calibrated triage index accompanied by an explicit statement of evidential support,
-including the outcome *"insufficient evidence — abstain"*. It does not emit a diagnosis.
+This knowledge base documents an offline desktop research workbench for paediatric EEG. The system
+accepts a 19-channel recording and returns a calibrated screening index with supporting evidence or
+an *"insufficient evidence — abstain"* outcome. The primary benchmark uses EEG collected during a
+visual counting task. Resting-state recordings are a separate evaluation source.
+[Data sources](11_Data_and_Information_Flow.md)
 
 ## 2. Research Domain
 
@@ -131,6 +132,7 @@ Project_Knowledge_Base/
 ├── 20_Conclusion.md
 ├── 21_IEEE_Paper_Preparation_Notes.md
 ├── 22_Echolalia_Literature_Review.md
+├── 23_Reference_Papers_and_Repositories.md
 └── diagrams/
     ├── system_architecture.mmd
     ├── system_workflow.mmd
@@ -142,27 +144,28 @@ Project_Knowledge_Base/
 | If you need to understand… | Read |
 |---|---|
 | The problem and why it matters | 03, 04 |
-| What exactly is being built | 06, 07, 08 |
+| What exactly is being built | [Desktop architecture](07_System_Architecture.md) and [EEG modules](08_Module_Descriptions.md) |
 | How it computes | 09, 10, 12 |
 | What data moves where | 11 |
-| What to build it with | 13, 14 |
+| What to build it with | [Technology stack and packaging](13_Technology_Stack.md) and [implementation plan](14_Implementation_Plan.md) |
 | How to prove it works | 15, 16 |
 | What it cannot do | 18, 19 |
 | How to write the paper | 21 |
 | How transcript-based echolalia observations could complement EEG screening | [22 — Echolalia literature review](22_Echolalia_Literature_Review.md) |
+| Which reference papers, code repositories, and datasets are relevant | [23 — Reference papers, code, and datasets](23_Reference_Papers_and_Repositories.md) |
 
 ## 10. Current Project Maturity
 
 | Aspect | Status |
 |---|---|
 | Research framing and problem definition | **Finalised** |
-| System architecture | **Finalised** |
+| System architecture | **Selected** — Flutter desktop, local Go and SQLite, and Python EEG inference over gRPC |
 | Mathematical formulation | **Finalised** for connectivity, geometry, and calibration; **proposed** for the evidence-gate policy |
 | Core geometry implementation (`Löwdin`, SPD guard, tangent space, alignment arms) | **Implemented and validated** on synthetic and real cohort data |
-| Ingestion and preprocessing | **Implemented** for all target formats |
+| Ingestion and preprocessing | **Partially implemented** — CSV loader and MNE reader paths exist; verify the external formats end to end |
 | Spatio-temporal network (GATv2, Transformer, BiGRU) | **Designed; not yet trained** |
 | Calibration and abstention layer | **Designed; not yet fitted** |
-| Three-panel workbench | **Designed; not yet built** |
+| Three-panel workbench and distribution | **Planned** — Flutter UI, Go API, SQLite, gRPC integration, and Apple Silicon macOS package |
 | Full ablation ladder | **Planned** |
 | External-cohort validation | **Planned** |
 

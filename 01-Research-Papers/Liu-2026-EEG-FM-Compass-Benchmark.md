@@ -14,7 +14,7 @@ tags:
 - **Authors:** Dingkun Liu, Yuheng Chen, Zhu Chen, Zhenyao Cui, Yaozhi Wen, Jiayu An, Jingwei Luo, Dongrui Wu.
 - **Venue:** *National Science Review*, nwag466, DOI [10.1093/nsr/nwag466](https://doi.org/10.1093/nsr/nwag466). Published 2026-08-03. Review + benchmark, special topic *Brain-Computer Intelligence*.
 - **Scope:** surveys **55 EEG foundation models** into one design taxonomy, then benchmarks **12 open-source FMs + 8 specialist baselines** over **13 datasets / 9 BCI paradigms**, in **two scenarios** (cross-subject LOSO; within-subject few-shot) × **two adaptation modes** (full fine-tuning; linear probing).
-- **Code:** `github.com/Dingkun0817/EEG-FM-Benchmark` — *"will be available"* at time of publication.
+- **Code.** The public repository is named EEG-FM-Benchmark and its README identifies the project as EEG-FM-Compass. [GitHub](https://github.com/Dingkun0817/EEG-FM-Benchmark)
 
 > **Why this paper matters more than its headline.** It is the first paper in this vault that is *horizontal* — it crosses the problem-space map instead of sitting in one cell. Every previous paper was scalp EEG → researcher → measurement → ADHD. This one supplies the empirical anchor for the BCI quadrant ([[Problem-Space-Map]] §4), which had zero papers behind it.
 

@@ -11,7 +11,7 @@ tags:
 
 # Wang et al. (2025) — CBraMod: Criss-Cross Brain Foundation Model for EEG Decoding
 
-- **Citation:** Wang, J., Zhao, S., Luo, Z., Zhou, Y., Jiang, H., Li, S., Li, T., Pan, G. (2025). *ICLR 2025* (Poster). [OpenReview 5836](https://openreview.net/forum?id=...)
+- **Citation.** Wang, J., Zhao, S., Luo, Z., Zhou, Y., Jiang, H., Li, S., Li, T., and Pan, G. (2025). *CBraMod: A Criss-Cross Brain Foundation Model for EEG Decoding*. [ICLR proceedings](https://proceedings.iclr.cc/paper_files/paper/2025/file/bbbd6d915cb90be21c1254a82d45cedd-Paper-Conference.pdf)
 - **Code:** [wjq-learning/CBraMod](https://github.com/wjq-learning/CBraMod) — released, with TUEG pretrained weights.
 - **Pretraining:** TUH EEG Corpus (TUEG), ~27,000 h, fixed **19 channels**, 1 s patches, masked patch reconstruction.
 - **Size:** ~4.88M params (per [[Shen-2026-Brain4FMs-Benchmark]]); reported as more efficient than BIOT/LaBraM.

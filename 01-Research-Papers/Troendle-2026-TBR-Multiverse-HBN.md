@@ -9,10 +9,10 @@ tags:
   - methodology
 ---
 
-# Tröndle et al. (2026) — Theta/Beta Ratio Under a Multiverse Analysis (HBN + Validation)
+# Strzelczyk et al. (2026) — Theta/Beta Ratio Under a Multiverse Analysis (HBN + Validation)
 
-- **Citation:** *Theta beta ratio in attention deficit hyperactivity disorder using a multiverse analysis.* 2026. **Author list not supplied in the excerpt** — the OSF/Shiny handle `dstrze`, the Zurich/Grisons validation cohort (Müller, Münger), and self-citation of Tröndle & Langer (2026) indicate the Tröndle / University of Zurich psychiatric-neurometrics group. **Verify the author list and venue before citing.**
-- **Code:** https://osf.io/u5yxv — full analysis code, extracted EEG features, and demographic model data. Live ShinyApps for all three samples.
+- **Citation.** Strzelczyk, D., et al. (2026). *Theta beta ratio in attention deficit hyperactivity disorder using a multiverse analysis*. eLife. [Version of record](https://doi.org/10.7554/eLife.111114)
+- **Code.** The authors provide analysis code on the Open Science Framework. [OSF project](https://osf.io/u5yxv)
 - **Datasets:**
   - **HBN** (Child Mind Institute, public, Release 11) — **N = 1,499 → 1,122 final** (228 HC / 429 ADHD-combined / 465 ADHD-inattentive). 128ch EGI, 250 Hz, Cz reference, <40 kΩ, 5 min EO–EC.
   - **Validation** (Brain and Trauma Foundation Grisons, Switzerland) — **N = 381 → 237 final** (107 HC / 46 combined / 84 inattentive). 19ch NeuroAmp, 500→250 Hz, linked earlobes, **<5 kΩ**, 8 min EO/EC.

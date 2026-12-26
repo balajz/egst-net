@@ -12,7 +12,7 @@ tags:
 # Gomez-Rivera et al. (2026) — CTE-Net: Transformer-Contextualized Directed Transfer Entropy for Pediatric ADHD
 
 - **Citation:** Gomez-Rivera, A., Pastrana-Cortés, J.D., Álvarez-Meza, A.M., Gil-Gonzalez, J., Cárdenas-Peña, D. (2026). *Sensors*, 26(18), 5786. [DOI: 10.3390/s26185786](https://doi.org/10.3390/s26185786)
-- **Code repository:** **Not reported.** Public data but no code release → independent replication requires re-implementation.
+- **Code.** The published paper links to the public CTE-Net repository. [GitHub](https://github.com/alegomezri/CTE-Net) · [Data availability statement](https://www.mdpi.com/1424-8220/26/18/5786#sec-das)
 - **Dataset:** IEEE DataPort "EEG data for ADHD/control children" (Nasrabadi et al., [DOI: 10.21227/rzfh-zn36](https://doi.org/10.21227/rzfh-zn36)). This is the **same 121-child cohort** used by [[Baibulova-2026-Hybrid-ST-Graph-Transformer-ADHD]] and the `ADHD-Child` task in [[Shen-2026-Brain4FMs-Benchmark]]. One ADHD child dropped at random → 60 ADHD / 60 control.
 
 ---

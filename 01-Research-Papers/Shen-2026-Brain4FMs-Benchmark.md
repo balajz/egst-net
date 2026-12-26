@@ -10,9 +10,9 @@ tags:
 	
 # Shen et al. (2026) — Brain4FMs: A Benchmark of Foundation Models for Electrical Brain Signals
 
-- **Authors:** Fanqi Shen, Enhong Yang, Jiahe Li, Junru Chen, Xiaoran Pan, Zhizhang Yuan, Li Meng, Yang Yang (Zhejiang University & CAS).
-- **Code Repository:** [Brain4FMs Anonymous Repo](https://anonymous.4open.science/r/Brain4FMs-85B8)
-- **Scope:** Unified self-supervised learning (SSL) taxonomy and standardized cross-subject benchmark evaluating **15 Brain Foundation Models (BFMs)** across **18 public EEG/iEEG datasets** (22 tasks spanning Disease Diagnosis, Sleep Staging, Communication/BCI, and Affective Computing).
+- **Authors in v1.** Fanqi Shen, Enhong Yang, Jiahe Li, Junru Hong, Xiaoran Pan, Zhizhang Yuan, Meng Li, and Yang Yang. [Paper, v1](https://arxiv.org/abs/2602.11558v1)
+- **Code.** The revised paper links to the public Brain4FMs repository. [GitHub](https://github.com/wajtsq/Brain4FMs) · [Paper, v2](https://arxiv.org/abs/2602.11558v2)
+- **Scope.** This research note reviews v1, which evaluated 15 brain foundation models on 18 EEG and intracranial EEG datasets. The revised v2 benchmark evaluates 17 models on 21 datasets. [Reference index and dataset list](../Project_Knowledge_Base/23_Reference_Papers_and_Repositories.md)
 
 ---
 

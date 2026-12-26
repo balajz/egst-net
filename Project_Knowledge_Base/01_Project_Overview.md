@@ -9,12 +9,12 @@
 | Subdomain | Scalp EEG signal processing and machine learning |
 | Primary technical theme | Calibration, artifact robustness, and selective prediction |
 | Classification | Applied machine learning; measurement science; critical benchmark evaluation |
-| Modality | Resting-state scalp electroencephalography (19 channels, 128 Hz) |
+| Modality | Scalp EEG. IEEE-121 uses 19 channels at 128 Hz during a visual counting task. Resting-state EEG is assessed separately. |
 | Population | Paediatric neurodevelopmental screening (attention-deficit/hyperactivity disorder as the primary target construct) |
 
 ## 2. What the Project Proposes
 
-A locally executable screening workbench that consumes a single paediatric EEG recording and emits a
+A Flutter desktop screening workbench that consumes a single paediatric EEG recording and emits a
 calibrated triage index together with an explicit evidential statement. The system separates three
 outputs that conventional classifiers conflate:
 
@@ -88,6 +88,10 @@ where the technical contributions reside.
 evidentiary basis to a non-specialist reviewer. The workbench is the delivery vehicle; the graded
 claim is the numeric rescue of specificity and predictive value.
 
+Flutter handles file selection, job progress, and report display. A local Go server handles job
+lifecycle and SQLite storage. It calls the Python EEG and model engine over gRPC. The desktop release
+bundles both helpers and the trained model for local use. [Technology stack](13_Technology_Stack.md)
+
 ## 8. Scope Boundaries
 
 - Not a diagnostic device and not clinically validated.
@@ -104,5 +108,5 @@ claim is the numeric rescue of specificity and predictive value.
 |---|---|---|
 | Engine | Riemann-ST-GraphFormer with Evidence Gate | Technical contribution |
 | Evaluation | Subject-disjoint nested cross-validation and leave-one-subject-out with permutation nulls | Scientific validity |
-| Product | Three-panel offline workbench | Demonstrable engineering artefact |
+| Product | Packaged three-panel Flutter desktop workbench | Demonstrable engineering artefact |
 | Claim | Specificity and predictive-value rescue at fixed sensitivity | The graded result |

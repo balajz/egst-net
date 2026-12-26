@@ -10,10 +10,15 @@
 | Composition | 121 children (61 ADHD, 60 control) |
 | Channels | 19, standard 10–20 |
 | Sampling rate | 128 Hz |
-| Paradigm | Resting with a visual counting task |
+| Paradigm | Structured visual counting task |
 | Format | CSV (single file, one row per sample, label and subject ID per row) |
 | Known structure | Per-child duration 62–338 s; ADHD recordings longer on average than control (≈154.6 s vs ≈124.9 s) |
-| Access | Public |
+| Access | [IEEE DataPort original](https://doi.org/10.21227/rzfh-zn36) and [Kaggle CSV copy](https://www.kaggle.com/datasets/danizo/eeg-dataset-for-adhd) |
+
+Place the benchmark CSV at `data/adhdata.csv` for the existing research scripts. Record the dataset
+version and verify that the file contains participant IDs, class labels, and the 19 EEG channels.
+Keep the raw data in local storage outside version control. The benchmark CSV contains multiple
+participants. An analysis job in the desktop app covers one recording.
 
 ### 1.2 External Cohort (Generalisation Arm)
 
@@ -23,7 +28,7 @@
 | Composition | Public BIDS releases, several thousand subject-records |
 | Channels | High-density; downloadable mini-sets at 100 Hz |
 | Format | `.set` (EEGLAB), frequently > 2 GB per file |
-| Access | Public via NEMAR / OpenNeuro; a separate data usage agreement unlocks clinical diagnostic labels |
+| Access | [Public EEG via NEMAR](https://nemar.org/dataset/on005512) and [separate agreement for detailed clinical metadata](https://fcon_1000.projects.nitrc.org/indi/cmi_healthy_brain_network/FAQ.html) |
 | Default targets | Public bifactor psychopathology dimensions (attention, externalizing, internalizing, p-factor) and an active task contrast |
 | Conditional targets | Clinical diagnostic labels, only if the data usage agreement is granted and per-task n supports it |
 
@@ -32,7 +37,7 @@
 | Format | Reader | Notes |
 |---|---|---|
 | `.csv` | Native text/CSV reader | One column per channel plus label and subject ID |
-| `.set` | MATLAB-structure reader plus HDF5 backend | HBN native; may exceed in-memory limits |
+| `.set` | MNE-Python EEGLAB reader | HBN recordings may be large. Keep a referenced `.fdt` file beside its `.set` file. |
 | `.bdf` | Biosemi reader in an EEG framework | Binary, 24-bit |
 | `.edf` | European Data Format reader | Standard clinical export |
 | `.fif` | FIF reader | Intermediate/cached format |
@@ -73,14 +78,17 @@ Raw recording
 
 ## 5. Data Movement and Storage
 
-1. **Ingestion.** File → canonical in-memory matrix.
-2. **Caching.** Derived features may be cached to a compressed archive so that label-permutation
-   experiments do not recompute features (features are label-independent).
-3. **Intermediate persistence.** Per-window quality vectors, exponent arrays, and connectivity
-   statistics are retained for the reliability report.
-4. **Result record.** Serialised to a structured file containing the index, evidential state, operating
-   point, PPVs, timelines, integrity statistics, and reproducibility ledger.
-5. **Presentation.** The workbench reads the result record; it does not recompute.
+1. **Recording.** Go registers the selected recording and resolves its local file location for the
+   Python worker. Python loads it into a canonical in-memory EEG matrix.
+2. **Processing.** Python extracts per-window quality, spectral, and connectivity features. Offline
+   experiments may cache derived features in an NPZ archive keyed to the generating configuration.
+3. **Analysis report.** Python returns the verdict, score when available, reason codes, the window
+   timeline, connectivity integrity, scalp graph, and model provenance over gRPC.
+4. **Storage.** Go writes the detailed report to local JSON and records its location in SQLite. The
+   first schema has `recordings` for the input location and format, and `analysis_runs` for the recording
+   reference, status, timestamps, model version, and report location. Raw recordings stay in files.
+5. **Presentation.** Flutter reads the report from Go. It also displays version-matched cohort metrics
+   from the separate evaluation artifact. Go can return these once the corresponding model is available.
 
 ## 6. Output Generation
 

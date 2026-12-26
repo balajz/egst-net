@@ -23,9 +23,10 @@ version: 2.0
 
 ## 1. One-Sentence Statement
 
-We build an offline, locally runnable screening workbench that takes one child's 19-channel resting EEG and
-returns a **calibrated triage index with an explicit statement of how much evidence supports it** — including
-the answer *"insufficient evidence — abstain"* — rather than a diagnostic label.
+We build an offline desktop research workbench that takes one child's 19-channel EEG and returns a
+**calibrated screening index with supporting evidence** or an *"insufficient evidence — abstain"*
+outcome. The primary benchmark uses EEG recorded during a visual counting task. Resting-state evaluation
+uses a separately assessed cohort. [Data sources](Project_Knowledge_Base/11_Data_and_Information_Flow.md)
 
 ## 2. Extended Statement (the paragraph a committee reads)
 
@@ -107,6 +108,10 @@ trade-off is real and whether dual-path recovers it is the project's central emp
 Panel 2 is the differentiator and the graded artefact. Panel 1 is table stakes. Panel 3 ships only if it
 carries a stability metric.
 
+Flutter renders the desktop workbench. A local Go server manages jobs and SQLite storage and calls the
+Python EEG engine through gRPC. The packaged app starts both helpers when the user opens it.
+[Technology stack](Project_Knowledge_Base/13_Technology_Stack.md)
+
 ## 6. Hypotheses (stated before measurement, each with a kill condition)
 
 An assumption without a kill condition is a wish. Each hypothesis below is falsifiable by a named experiment.
@@ -182,7 +187,7 @@ Directly relevant: [[V-02-R2-RESOLVED-oAEC-SPD]],
 |---|---|---|
 | **P1a** | Engine + CLI on IEEE-121; base-paper reproduction | Reproduces the base paper's reported operating point under subject-disjoint CV |
 | **P1b** | 5-rung ablation ladder + risk–coverage curve | Ablation runs under Nested Group 5-fold; H1–H5 each have a measured answer |
-| **P1c** | 3-panel local web workbench on IEEE-121 + HBN mini-set | Runs offline on both `.set` and `.csv`; stability metric present on Panel 3 |
+| **P1c** | Packaged Flutter desktop workbench for IEEE-121 and the HBN format check | Runs offline on `.csv` and the HBN `.set` mini-set; Panel 3 reports graph stability |
 | **P2** | Transdiagnostic specificity contrast on public HBN CBCL bifactors | Optional; needs no third-party approval |
 | **P2-ext** | Binary ASD extension | Only if NITRC DUA is approved **and** n_ASD ≥ ~100 |
 | **P3** | Caregiver summary mode | Aspirational; out of scope for grading |
@@ -202,7 +207,7 @@ cannot be blocked by an external party.
 | SR5 | ASD scope contradiction and DUA dependency | **Resolved** — P2 decoupled from DUA; binary ASD demoted to optional | — |
 | SR6 | Runtime traps (channel names, band overlap, bad-channel rules) | **Resolved** — canonical 19-channel order, unified loader, PREP reference rule | — |
 | SR7 | Abstention mistaken for a malfunction by a jury | **Open** — mitigation is Panel 2 on the same screen | H4 |
-| SR8 | Dashboard consumes the schedule | **Open** — hard rule: no UI work until P1b completes | — |
+| SR8 | Dashboard consumes the schedule | **Open** — keep early UI integration to one quality report and complete the full panels after evaluation | — |
 
 **Note on SR3/SR4.** These are *deliberately open*. A specification whose central risk is closed before
 measurement is a specification that has stopped being honest. Both have named experiments and both have

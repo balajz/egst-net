@@ -2,9 +2,9 @@
 
 ## 1. Architecture Overview
 
-The system is a unidirectional pipeline of seven layers with three terminal presentation surfaces.
-Data flows forward only; the single feedback path is the evidence gate controlling whether a
-prediction is released.
+Flutter provides the desktop interface. The Go server manages local jobs and storage. The Python
+service runs the analysis from ingestion through the evidence gate. Flutter presents the result,
+including a screening score when the evidence gate accepts the recording.
 
 ## 2. Architectural Layers
 
@@ -109,14 +109,37 @@ correction statistics).
   failure of the SpecParam acceptance criterion degrades the trait path and must be handled explicitly
   rather than silently substituted.
 - Encoder depends on graph construction from the montage.
-- Decision depends on calibration statistics computed on held-out folds only.
+- Calibration and thresholds are fitted within each outer fold's development data. The outer test
+  fold supplies the held-out evaluation.
 
 ## 6. Communication Mechanisms
 
-The implementation is a single-process, in-memory pipeline. Inter-component communication is by typed
-data structures (arrays and records). No network transport is required for the offline mode. The
-presentation layer reads a serialised result record; the same record is the artefact persisted for
-reproducibility.
+```mermaid
+flowchart LR
+    UI[Flutter desktop] <-->|HTTP and JSON on loopback| GO[Go application server]
+    GO <-->|gRPC on loopback| PY[Python EEG service]
+    GO <--> DB[(SQLite)]
+    GO <--> FILES[Local recordings and JSON reports]
+    PY --> MODEL[Versioned model bundle]
+```
+
+| Boundary | Contract | Responsibility |
+| --- | --- | --- |
+| Flutter ↔ Go | Local HTTP/JSON | Create an analysis, retrieve progress or results, cancel work, and list prior runs |
+| Go ↔ Python | Shared `eeg.proto` with an `AnalyzeRecording` RPC and a readiness check | Go passes the job and an approved local recording reference. Python returns the structured analysis result. |
+| Go ↔ SQLite and files | `database/sql` and local storage | Go owns job state, recording references, report metadata, and durable reports. |
+| Inside Python | In-memory arrays and typed records | Run the EEG pipeline with the model and configuration loaded by the worker. |
+
+Flutter launches the Go executable. Go starts the Python worker and waits for readiness. The worker
+loads its model once. When Flutter submits a recording, Go creates a job and returns the job ID so the
+UI can check its state while analysis runs. Go sends the resolved local recording reference to Python,
+persists the result, and exposes it through the local API. The application shuts down its helpers when
+it closes. Both service endpoints bind to loopback.
+
+Track execution status separately from the screening verdict. A completed analysis may contain a score
+or an insufficient-evidence result. Invalid input and worker errors are failed jobs, and cancelled jobs
+have their own state. Go marks a job complete after its report has been saved. Flutter renders the
+stored results and model-card metrics returned by Go. [Data and storage](11_Data_and_Information_Flow.md)
 
 ## 7. Input/Output Relationships
 
@@ -125,13 +148,17 @@ reproducibility.
 **Intermediate.** Canonical matrix; AQI; filtered bands; exponent/offset arrays; connectivity matrices;
 tangent vectors; node features; edge weights; participant embedding.
 
-**Output.** A result record containing: calibrated index; evidential state; operating point
-(sensitivity, specificity); PPV at 5% and 10%; per-window quality timeline; risk–coverage curve;
-attrition counts; SPD integrity statistics; graph with stability metric; reproducibility ledger.
+**Recording output.** The result includes the screening verdict, a score when available, reason codes,
+the quality timeline, SPD integrity statistics, the graph and its stability, and model provenance.
+
+**Cohort output.** The evaluation report records the operating point, PPV at 5% and 10% prevalence,
+risk–coverage curves, and attrition by group. The workbench displays these metrics with their model
+version and evaluation cohort.
 
 ## 8. Architecture Diagram
 
-See `diagrams/system_architecture.mmd`.
+The diagram below shows the scientific pipeline. The desktop process layout is in section 6.
+See also [the expanded pipeline diagram](diagrams/system_architecture.mmd).
 
 ```mermaid
 graph TD

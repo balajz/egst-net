@@ -11,7 +11,7 @@ tags:
 # Geethapriya & Pattabiraman (2026) — Leakage-Aware Subject-Independent ADHD Classification
 
 - **Citation:** Geethapriya, M., Pattabiraman, K. *Subject-independent classification of ADHD from pediatric EEG: a leakage-aware deep learning framework with interpretable neurophysiological mapping.* PMC13680413 / PMID 42903275 (open access).
-- **Code:** No repository reported.
+- **Code.** The paper directs readers to the corresponding author for the subject fold assignments, preprocessing scripts, and trained weights. [Data availability statement](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2026.1925266/full)
 - **Dataset:** IEEE DataPort Nasrabadi cohort — **121 children (61 ADHD / 60 control)**, 19 ch, 128 Hz, linked-earlobe reference, visual counting task. 4,173 non-overlapping 4 s epochs.
 - **In our vault:** same cohort as [[Baibulova-2026-Hybrid-ST-Graph-Transformer-ADHD]], [[GomezRivera-2026-CTE-Net-Directed-TE-ADHD]], and the `ADHD-Child` task of [[Shen-2026-Brain4FMs-Benchmark]]. Fourth paper on the same 121 children.
 

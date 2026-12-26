@@ -10,6 +10,7 @@ tags:
 # Baibulova et al. (2026) — Hybrid Spatio-Temporal Graph Transformer for EEG-Based ADHD Detection via Network Index Modeling
 
 - **Citation:** Baibulova, M., Mukhanova, A., Abdukarimova, A., et al. (2026). *Computers*, 15(6), 333. [DOI: 10.3390/computers15060333](https://doi.org/10.3390/computers15060333)
+- **Model name.** Hybrid Multihead Spatio-Temporal Graph Transformer Index.
 - **Code Repository:** [Mukhanovaa/EEG_ADHD_Dynamic_Envelope_Connectivity_Hybrid_ST_Graph_Transformer](https://github.com/Mukhanovaa/EEG_ADHD_Dynamic_Envelope_Connectivity_Hybrid_ST_Graph_Transformer/tree/main)
 - **Dataset:** Kaggle redistribution (`danizo/eeg-dataset-for-adhd`) of IEEE DataPort ADHD EEG dataset by Nasrabadi et al. ([DOI: 10.21227/rzfh-zn36](https://doi.org/10.21227/rzfh-zn36)).
 

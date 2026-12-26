@@ -2,9 +2,9 @@
 
 ## 1. Primary Application
 
-A screening-stage triage adjunct for paediatric attention-related assessment. The instrument consumes a
-resting EEG recording and emits a calibrated index plus an abstention decision, intended to stratify
-referral urgency rather than to diagnose.
+An offline research workbench for paediatric attention-related EEG. The instrument consumes a recording
+and emits a calibrated screening index when the evidence supports it, or an abstention decision with
+the supporting quality report.
 
 ## 2. Deployment Scenarios
 
@@ -31,8 +31,8 @@ interpretation.
 ## 4. Realistic Use-Case Boundaries
 
 - The tool is a triage index, not a diagnosis; it is not appropriate for treatment decisions.
-- It is validated on a specific resting 19-channel 128 Hz protocol; other protocols require
-  revalidation.
+- The primary benchmark uses a 19-channel, 128 Hz visual counting task. Performance on other acquisition
+  protocols, including resting-state EEG, requires separate evaluation.
 - It is not a general EEG analysis platform.
 - Its value at a given site depends on the local prevalence, which the user must supply.
 

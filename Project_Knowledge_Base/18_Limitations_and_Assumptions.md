@@ -5,10 +5,10 @@
 | Limitation | Implication |
 |---|---|
 | Single modality (scalp EEG, 19 channels, 128 Hz) | Findings are specific to this recording configuration |
-| Resting paradigm only | Active-task behaviour is not covered without revalidation |
+| IEEE-121 visual counting task | Resting-state performance requires a separate evaluation |
 | Paediatric population | No generalisation to adults |
 | Moderate cohort size (121 participants) | Confidence intervals are wide; single-split values are unstable |
-| Offline, single-process pipeline | Not a high-throughput clinical service |
+| Offline desktop application with local helpers | Designed for single-workstation research use |
 
 ## 2. Assumptions
 
@@ -39,7 +39,7 @@ reports violations.
 
 ## 4. Implementation Constraints
 
-1. **Offline.** No inference-time network dependency.
+1. **Offline.** The Flutter, Go, and Python components communicate on the same device over loopback.
 2. **Dependency-light.** Geometry and connectivity are native NumPy, for auditability.
 3. **Reproducibility.** All stochastic steps seeded; configuration hashed.
 
@@ -56,6 +56,5 @@ reports violations.
 
 ## 6. Boundary on Claims
 
-This project does not claim that ADHD is decodable from 19-channel resting EEG. It may conclude the
-opposite; both outcomes are within scope. Any claim about the neurobiological origin of a signal is
-conditional on the artifact-controlled result.
+The project tests whether 19-channel EEG carries a usable signal on the benchmark. Any claim about
+the neurobiological origin of that signal is conditional on the artifact-controlled result.

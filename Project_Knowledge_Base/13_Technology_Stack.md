@@ -1,102 +1,50 @@
 # 13 — Technology Stack
 
-Status legend: **Confirmed** (verified present and exercised), **Proposed** (selected, not yet
-exercised), **Optional** (allowed but not required), **TBD** (not yet specified).
+The selected product architecture is a Flutter desktop application backed by a local Go server and a Python EEG service. The user opens one app. Flutter and Go start and supervise the bundled helpers. The [system architecture](07_System_Architecture.md) defines service boundaries, job handling, and results.
 
-## 1. Programming Languages
+## 1. Application and infrastructure
 
-| Technology | Version | Status | Role |
-|---|---|---|---|
-| Python | 3.15 | **Confirmed** | Primary implementation language |
-| Mermaid | — | **Confirmed** | Architecture and flow diagrams |
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Desktop UI | Flutter and Dart | Select EEG files, start and cancel jobs, render results and report history |
+| Local HTTP API | Go `net/http` | Accept commands from Flutter and return JSON for progress and reports |
+| Job and file management | Go | Supervise the Python service, resolve recording paths, manage cancellation and retries, and persist results |
+| Local database | SQLite with `database/sql` and `modernc.org/sqlite` | Store recording references, analysis status, model version, timestamps, and report locations |
+| Go–Python API | gRPC, Protocol Buffers, `grpc-go`, and Python `grpcio` | Generate both language bindings from one contract and run analysis calls over loopback |
+| Local files | EEG recordings, UTF-8 JSON reports, versioned model artifacts | Store large inputs and detailed outputs alongside the SQLite database in the app's local data area |
 
-## 2. Numerical and Scientific Libraries
+Development tools include the Flutter SDK, Go modules, Python 3.12 with `uv`, `protoc`, `protoc-gen-go`, `protoc-gen-go-grpc`, and `grpcio-tools`. Pin the Python dependencies as the engine is assembled. Git tracks source, documentation, and reproducible configuration. [Flutter desktop](https://docs.flutter.dev/platform-integration/desktop) · [SQLite driver](https://pkg.go.dev/modernc.org/sqlite) · [Go gRPC](https://grpc.io/docs/languages/go/quickstart/) · [Python gRPC](https://grpc.io/docs/languages/python/quickstart/)
 
-| Library | Status | Role |
-|---|---|---|
-| NumPy | **Confirmed** (2.5.x) | Matrix algebra, FFT, eigendecomposition, linear models |
-| SciPy | **Proposed** | Signal filtering, Hilbert transform, statistical tests |
-| spectrum / specparam | **Proposed** or **Optional** | Spectral parameterisation; may be implemented natively as a linear fit |
-| scikit-learn | **Proposed** | Cross-validation utilities, calibration, metrics |
-| pandas | **Optional** | CSV handling only; native parsing is sufficient |
+Gopeed is a reference for combining a Flutter interface with a Go engine through native bindings.
+This workbench uses a separate Go helper so it can supervise the Python analysis service, and gRPC
+gives both helpers a shared typed interface while the Python worker keeps the model loaded across
+jobs. [Gopeed desktop bindings](https://github.com/GopeedLab/gopeed/blob/main/ui/flutter/pubspec.yaml)
 
-> **Design note.** The geometry, connectivity, and guard layers are implemented natively in NumPy. This
-> is a deliberate constraint: it keeps the offline artefact dependency-light and makes the mathematical
-> operations auditable rather than delegated to a framework.
+## 2. Python EEG engine and research tools
 
-## 3. EEG and Data-Access Libraries
+| Component | Libraries | Responsibility |
+| --- | --- | --- |
+| Ingestion | Python CSV reader and MNE-Python | Read the IEEE-121 CSV and support `.set`, `.bdf`, `.edf`, and `.fif`. Standardize electrode names, order, sampling metadata, and units. Keep an EEGLAB `.fdt` companion alongside its `.set` file when required. |
+| Signal processing and quality | NumPy and SciPy | Compute artifact proxies from the recording, detect bad channels, detrend and filter signals, and segment EEG into windows. |
+| Spectral features | SpecParam | Fit the aperiodic exponent and log the fit quality. Pin the package version and fit settings for reproducibility. |
+| Connectivity and geometry | NumPy | Reuse the joint Löwdin envelope connectivity, positive-definiteness guard, Fréchet mean, tangent projection, and alignment code. |
+| Baseline and evaluation | NumPy and scikit-learn | Fit simple connectivity and artifact-only baselines, run artifact controls, and calculate participant-level metrics with grouped splits. |
+| Full research model | PyTorch and PyTorch Geometric | Fuse static spectral and dynamic connectivity features. Use GATv2 for spatial modelling and a Transformer plus bidirectional GRU for temporal modelling. |
+| Calibration and abstention | scikit-learn or PyTorch, with project-specific quality rules | Fit calibration and thresholds on development data. Return a screening score or an insufficient-evidence outcome with reasons. |
+| Inference service | `grpcio` and generated Protocol Buffers bindings | Load the model bundle once and run the same preprocessing and inference pipeline for each analysis request. |
 
-| Library | Status | Role |
-|---|---|---|
-| mne | **Proposed** | `.set`/`.bdf`/`.edf`/`.fif` readers, montage handling |
-| mne[hdf5] | **Proposed** | HDF5 backend required for modern EEGLAB `.set` files |
-| h5py | **Proposed** | HDF5 access for large `.set` files |
-| pymatreader | **Proposed** | MATLAB-structure reading for EEGLAB metadata |
-| AWS CLI / S3 client | **Optional** | HBN BIDS download from public object storage |
+Training and cohort evaluation run as separate Python commands. Their outputs include the model checkpoint, preprocessing configuration, calibration parameters, quality thresholds, model version, and benchmark metrics. The desktop build uses these artifacts for inference and displays the matching evaluation report. A CPU is the reference target for the first desktop release. [MNE file readers](https://mne.tools/stable/auto_tutorials/io/20_reading_eeg_data.html) · [SpecParam](https://specparam-tools.github.io/) · [PyTorch Geometric GATv2](https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.nn.conv.GATv2Conv.html)
 
-## 4. Machine-Learning Frameworks
+## 3. Desktop distribution
 
-| Framework | Status | Role |
-|---|---|---|
-| PyTorch | **Proposed** | Graph attention, temporal encoders, calibration heads |
-| PyTorch Geometric | **Optional** or native | GATv2 layers; a native implementation is feasible at 19 nodes |
+1. Build a Flutter release for Apple Silicon macOS first. Include the Go executable, a bundled Python worker with its interpreter and dependencies, and a versioned model bundle. PyInstaller in one-directory mode is the packaging approach to validate for the Python worker.
+2. On launch, Flutter starts the Go helper, and Go starts the Python service. Go waits until the worker has loaded its model before accepting jobs. Closing the app shuts down the helpers.
+3. Test the release on a clean target Mac using the app bundle alone. Verify that a local recording produces a report with internet access disabled. Sign and notarize a direct-distribution macOS release. A later Windows release has its own build, dependency bundle, and installer.
 
-## 5. Models and Components
+The installed app supplies the runtime and loads an existing model. Developers run training separately. [Python bundling](https://pyinstaller.org/en/stable/operating-mode.html) · [Apple notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
 
-| Component | Status | Notes |
-|---|---|---|
-| Joint Löwdin oAEC | **Confirmed** | NumPy implementation |
-| SPD guard | **Confirmed** | NumPy implementation |
-| Fréchet mean + tangent projection | **Confirmed** | NumPy implementation |
-| Alignment arms | **Confirmed** | Ablation harness |
-| SpecParam fit | **Confirmed** | Linear fit in log-log space with R² acceptance |
-| Artifact-proxy model | **Confirmed** | Logistic regression on recording-quality features |
-| GATv2 spatial encoder | **Proposed** | Not yet trained |
-| Parallel Transformer + BiGRU temporal encoder | **Proposed** | Not yet trained |
-| Calibration layer | **Proposed** | Method not finalised |
-| Evidence gate | **Proposed** | Policy not finalised |
+## 4. What is available today
 
-## 6. Presentation and Interfaces
-
-| Technology | Status | Role |
-|---|---|---|
-| Static HTML report | **Proposed** | Phase 1 output |
-| Local web workbench | **Proposed** | Three-panel interface |
-| Bundled offline assets | **Proposed** | No cloud dependency for demonstration |
-
-## 7. Hardware and Deployment Environment
-
-| Item | Status | Notes |
-|---|---|---|
-| Consumer laptop (Apple Silicon or x86) | **Confirmed** | Reference development and demonstration target |
-| Offline operation | **Confirmed** requirement | No network dependency during inference |
-| Storage for HBN mini-sets | **Confirmed** requirement | Several GB per mini-set |
-| GPU acceleration | **Optional** | Not required; models are small |
-| Cloud infrastructure | **Not used** | Deliberate |
-
-## 8. Development Environment
-
-| Item | Status | Notes |
-|---|---|---|
-| Isolated virtual environment | **Confirmed** requirement | Required by PEP 668 on modern macOS |
-| Git version control | **Proposed** | Not yet initialised |
-| Configuration via file | **Proposed** | Holds band edges, thresholds, seeds, and paths |
-
-## 9. Data Formats
-
-| Format | Status |
-|---|---|
-| CSV (`.csv`) | **Confirmed** — primary benchmark format |
-| EEGLAB (`.set`) | **Proposed reader**, format confirmed |
-| Biosemi (`.bdf`) | **Proposed reader** |
-| EDF (`.edf`) | **Proposed reader** |
-| FIF (`.fif`) | **Optional** intermediate cache |
-| JSON | **Confirmed** — result records and evaluation outputs |
-| NPZ | **Confirmed** — cached feature archives |
-
-## 10. Constraints on the Stack
-
-1. **Offline-first.** No inference-time network dependency.
-2. **Dependency-light.** Geometry and connectivity are native NumPy.
-3. **Auditable.** No mathematical step may be hidden inside an opaque framework call.
-4. **Reproducible.** All stochastic steps seeded; configuration hashed into the result record.
+- The repository contains the CSV loader, MNE reader paths, NumPy connectivity and geometry utilities, and exploratory benchmark scripts. External format coverage still needs to be exercised end to end. [Existing scripts](../scripts/README.md)
+- A temporary Go program launched the existing Python analysis on synthetic EEG and decoded its JSON report. This verified a subprocess prototype. The selected desktop integration uses gRPC, which is still to be built.
+- The Flutter desktop workbench, Go API, SQLite schema, gRPC service, trained final model, and packaged release are implementation work. The standalone transcript prototype remains a separate research feature. [Implementation plan](14_Implementation_Plan.md)
